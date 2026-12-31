@@ -15,10 +15,12 @@ class TradeListQuery
     {
         $query = TradeRecord::query()
             ->with(['reporter', 'partner', 'product', 'source', 'publishedVersion'])
+            ->when(isset($filters['reporter']), fn ($q) => $q->where('reporter_id', $filters['reporter']))
             ->when(isset($filters['partner']), fn ($q) => $q->where('partner_id', $filters['partner']))
             ->when(isset($filters['year']), fn ($q) => $q->where('year', $filters['year']))
             ->when(isset($filters['flow']), fn ($q) => $q->where('flow', $filters['flow']))
             ->when(isset($filters['source']), fn ($q) => $q->where('trade_records.source_id', $filters['source']))
+            ->when(isset($filters['hs_code']), fn ($q) => $q->whereIn('product_id', Product::where('hs_code', 'like', "{$filters['hs_code']}%")->pluck('id')))
             ->when(isset($filters['q']), fn ($q) => $q->whereIn('product_id', $this->productIds($filters['q'])));
 
         if ($includeUnpublished) {
@@ -41,6 +43,7 @@ class TradeListQuery
                 ->select('trade_records.*')->orderBy('products.hs_code')->orderBy('trade_records.id'),
             'nilai_desc', 'nilai_asc' => $query->leftJoin('trade_record_versions as pv', 'pv.id', '=', 'trade_records.published_version_id')
                 ->select('trade_records.*')->orderBy('pv.value_usd', $filters['sort'] === 'nilai_desc' ? 'desc' : 'asc')->orderBy('trade_records.id'),
+            'terlama' => $query->orderBy('trade_records.id'),
             default => $query->orderByDesc('trade_records.id'),
         };
     }

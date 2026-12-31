@@ -4,7 +4,7 @@ Prototipe sistem informasi untuk mengelola data perdagangan internasional dari b
 
 Dibuat dengan Laravel 13 dan MariaDB untuk technical test magang Fullstack Developer 2027.
 
-**Status:** sudah ada database, query SQL, login dengan tiga peran, daftar dan riwayat data, input manual, revisi, upload file, dan verifikasi. REST API, dashboard, dan fitur AI belum dibuat.
+**Status:** sudah ada database, query SQL, login dengan tiga peran, daftar dan riwayat data, input manual, revisi, upload file, verifikasi, dan REST API. Dashboard dan fitur AI belum dibuat.
 
 ## Menjalankan
 
@@ -70,6 +70,14 @@ Verifikator membuka antrean di `/verifikasi`, dari usulan yang paling lama. Seti
 - Setiap baris diputuskan sendiri. Baris yang sudah lebih dulu diperiksa verifikator lain dilewati dan dilaporkan, tanpa membatalkan yang lain.
 - Pengaju tidak bisa memeriksa datanya sendiri, termasuk bila perannya kemudian berubah menjadi verifikator.
 
+## REST API
+
+```bash
+curl "http://localhost:8000/api/v1/trades?partner=CHN&year=2024&hs_code=1511"
+```
+
+Hanya untuk membaca data yang sudah terbit, dengan filter reporter, partner, tahun, kode HS, jenis, dan sumber. Penjelasan lengkapnya di [docs/API.md](docs/API.md).
+
 ## Query SQL
 
 Ada di `database/sql` dan bisa dijalankan lewat phpMyAdmin atau `mysql perdagangan < database/sql/01_potensi_duplikat.sql`.
@@ -92,5 +100,6 @@ php artisan test
 
 ## Dokumentasi
 
+- [REST API](docs/API.md): parameter, contoh permintaan dan jawaban, kode kesalahan
 - [Rancangan database](docs/DATABASE.md): ERD, alasan desain, aturan integritas, catatan dataset
 - [Catatan penggunaan AI](docs/CATATAN-AI.md)

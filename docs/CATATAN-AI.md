@@ -7,6 +7,7 @@
 | Claude Code (Claude Opus 5.6) | Query SQL | Lima query di `database/sql` | Dijalankan pada contoh soal dan dataset; hasil contoh soal dicek di tes |
 | Claude Code (Claude Opus 5.6) | Halaman web | Login, pembatasan tiga peran, daftar dan riwayat data, input, revisi, upload | Tes otomatis untuk akses tiap peran, input, dan upload; dicoba di browser sebagai operator dan viewer |
 | Claude Code (Claude Opus 5.6) | Verifikasi | Antrean, halaman pemeriksaan, setujui dan tolak (satuan dan massal) | Tes otomatis, termasuk dua verifikator yang memutuskan data sama; dicoba di browser dengan 1.217 usulan |
+| Claude Code (Claude Opus 5.6) | REST API | Endpoint daftar dan detail, filter, pagination, `docs/API.md` | Tes otomatis; hasil ekspor bab HS 15 ke China 2024 dicocokkan dengan file Excel sumber |
 | Claude Code (Claude Opus 5.6) | Dokumentasi | `README.md` dan `docs/` | - |
 
 ## Pemeriksaan dan perubahan oleh peserta
