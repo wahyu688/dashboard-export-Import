@@ -72,9 +72,9 @@ Verifikator membuka antrean di `/verifikasi`, dari usulan yang paling lama. Seti
 
 ## Dashboard
 
-Halaman awal untuk semua peran. Isinya ekspor, impor, dan neraca; tren per tahun; lima mitra dan lima produk terbesar; perbandingan antar sumber; dan jumlah data per status verifikasi. Bisa disaring menurut tahun, produk, dan sumber.
+Halaman awal untuk semua peran. Isinya ekspor, impor, dan neraca; tren per tahun; lima mitra dan lima produk terbesar; perbandingan antar sumber; dan jumlah data per status verifikasi. Bisa disaring menurut tahun, produk, dan sumber. Nama produk dan negara yang sering muncul ditulis dalam bahasa Indonesia, diambil dari `lang/id/products.php` dan `lang/id/countries.php`.
 
-- Semua angka dihitung dari nilai yang sudah terbit, langsung dari database setiap kali halaman dibuka. Tidak ada cache, jadi data yang baru disetujui langsung terhitung. Dengan 333 ribu data dari semua negara, halamannya terbuka dalam sekitar 1,8 detik di laptop pengembangan.
+- Semua angka dihitung dari nilai yang sudah terbit, langsung dari database setiap kali halaman dibuka. Tidak ada cache, jadi data yang baru disetujui langsung terhitung. Dengan 333 ribu data dari semua negara, halamannya terbuka dalam sekitar 2 detik di laptop pengembangan.
 - Ekspor atau impor yang tidak punya data ditulis "Tidak ada data", bukan nol, dan neracanya tidak dihitung.
 - Sumber hanya dibandingkan dengan sumber dalam kelompok data yang sama (`sources.data_group`). Contoh data dari soal tidak dibandingkan dengan dataset asli karena angkanya memang bukan data yang sama.
 - Sumber yang berisi angka dari soal ditandai "data contoh" di pilihan sumber, di atas ringkasan, dan di panel perbandingan. Di file upload, nama sumbernya tetap `Trade Map` dan `UN Comtrade`.

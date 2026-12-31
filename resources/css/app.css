@@ -24,8 +24,15 @@
 }
 
 @layer base {
+    /* Proyektor dan monitor besar: semua ukuran memakai rem, jadi huruf dan lebar isi membesar bersama. */
+    @media (min-width: 1800px) {
+        html {
+            font-size: 120%;
+        }
+    }
+
     body {
-        @apply bg-page text-ink text-[15px] leading-normal antialiased;
+        @apply bg-page text-ink text-[0.9375rem] leading-normal antialiased;
     }
 
     :focus-visible {

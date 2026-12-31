@@ -51,7 +51,7 @@ Tanya data mengikuti aturan yang sama: AI hanya membaca maksud pertanyaan, sedan
 - Sumber hanya dibandingkan dengan sumber dalam kelompok data yang sama.
 - Pertanyaan tanpa data pendukung ditolak dengan alasannya.
 
-**Batas teknis:** Laravel 13, Blade, Tailwind 4, dan MariaDB. Dashboard dihitung langsung tanpa cache, sekitar 1,8 detik untuk 333 ribu data di laptop pengembangan. Tanya data membutuhkan `GEMINI_API_KEY`; tanpa key, bagian lain tetap berjalan.
+**Batas teknis:** Laravel 13, Blade, Tailwind 4, dan MariaDB. Dashboard dihitung langsung tanpa cache, sekitar 2 detik untuk 333 ribu data di laptop pengembangan. Tanya data membutuhkan `GEMINI_API_KEY`; tanpa key, bagian lain tetap berjalan.
 
 **Istilah:** ekspor, impor, neraca, surplus, mitra, kode HS, sumber, usulan, revisi, terbit. Status verifikasi: Menunggu verifikasi, Disetujui, Ditolak.
 

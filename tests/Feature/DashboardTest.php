@@ -80,7 +80,7 @@ class DashboardTest extends TestCase
         $this->assertSame('1600000.00', $page['yearly'][2024]->export);
         $this->assertSame('150000.00', $page['yearly'][2024]->import);
         $this->assertSame('1450000.00', $page['yearly'][2024]->balance);
-        $this->assertSame(['Japan', 'China'], $page['partners']->pluck('name')->all());
+        $this->assertSame(['Jepang', 'Tiongkok'], $page['partners']->pluck('name')->all());
         $this->assertSame(['600000.00', null], $page['partners']->pluck('balance')->all());
         $page->assertSee('Surplus')->assertSee('US$1.450.000')->assertSee('Ekspor US$1.600.000, Impor US$150.000')
             ->assertSeeInOrder(['>0,5</span>', '>1</span>', '>1,5</span>'], false)->assertSee('Dengan 2 negara mitra');
@@ -170,6 +170,55 @@ class DashboardTest extends TestCase
         $this->assertCount(1, $page['comparisons']);
         $this->assertSame(['Trade Map', 'UN Comtrade'], $page['comparedValues']->pluck('source')->all());
         $page->assertSee('+2,4%')->assertDontSee('perlu dicek');
+    }
+
+    public function test_product_can_be_picked_by_suggestion_code_or_name(): void
+    {
+        foreach (['2701 - Batu bara', '2701', 'batu bara'] as $typed) {
+            $page = $this->dashboard(http_build_query(['product' => $typed]));
+            $this->assertSame('2701', $page['product']?->hs_code, $typed);
+            $page->assertSee('Perdagangan Indonesia 2024: Batu bara')->assertSee('Lihat semua produk')->assertDontSee('tidak ditemukan');
+        }
+
+        $page = $this->dashboard('product=kopii');
+        $this->assertNull($page['product']);
+        $page->assertSee('Produk "kopii" tidak ditemukan', false)->assertDontSee('Lihat semua produk');
+        // Produk tanpa nama Indonesia memakai kodenya di judul.
+        $this->dashboard('product=0101')->assertSee('Perdagangan Indonesia 2024: HS 0101');
+    }
+
+    public function test_balance_change_is_stated(): void
+    {
+        $this->submit('JPN', '2701', 2023, 'import', '100000');
+        $this->dashboard()->assertSee('Naik US$0,2 juta dari 2023');
+
+        $this->submit('USA', '2701', 2023, 'import', '4000000');
+        $this->dashboard()->assertSee('2023: defisit US$2,8 juta')->assertDontSee('Naik US$');
+        $this->submit('USA', '2701', 2024, 'import', '3500000');
+        $this->dashboard()->assertSee('Turun US$0,7 juta dari 2023');
+    }
+
+    public function test_balance_uses_one_unit(): void
+    {
+        $this->submit('JPN', '1511', 2024, 'import', '10');
+
+        // Impor US$10 di samping ekspor ratusan ribu tidak ditulis sebagai angka 10 maupun nol.
+        $this->dashboard('product=1511')->assertSeeInOrder(['kurang dari ', 'US$0,1', 'ribu', 'Surplus'])->assertSee('US$10</dd>', false);
+    }
+
+    public function test_page_says_when_data_was_last_approved(): void
+    {
+        $this->travelTo('2027-03-04 20:00:00'); // 5 Maret di Jakarta
+        $this->submit('USA', '2701', 2024, 'export', '10');
+
+        $this->dashboard()->assertSee('terakhir 5 Maret 2027');
+    }
+
+    public function test_question_form_is_hidden_until_the_ai_service_is_ready(): void
+    {
+        $this->dashboard()->assertSee('layanan AI belum diaktifkan')->assertDontSee('name="question"', false);
+        config(['services.gemini.key' => 'kunci-uji']);
+        $this->dashboard()->assertDontSee('layanan AI belum diaktifkan')->assertSee('name="question"', false);
     }
 
     public function test_sample_data_is_labelled_and_real_data_is_not(): void

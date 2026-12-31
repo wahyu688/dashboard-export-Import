@@ -39,7 +39,7 @@ typography:
     lineHeight: "1.75rem"
   body:
     fontFamily: "Figtree Variable, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "15px"
+    fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
@@ -187,14 +187,20 @@ Figtree bulat dan mudah dibaca, sehingga angka besar tidak terasa kaku. Perbedaa
 - **Display** (700, 3.25rem, 3.5rem, -0.025em): nilai neraca di layar 1536px ke atas. Mengecil menjadi 2.75rem dari 1280px dan 1.875rem di bawahnya. Nilai ekspor dan impor selalu satu tingkat lebih kecil: 2.75rem, 2.25rem, lalu 1.5rem.
 - **Headline** (700, 1.75rem, 1.25, -0.025em): judul halaman, satu di setiap halaman.
 - **Title** (600, 1.125rem, 1.75rem): judul panel dan bagian.
-- **Body** (400, 15px, 1.5): teks, isian, tombol, dan angka di tabel dashboard. Tombol dan label isian memakai ketebalan 500. Kalimat pembuka dibatasi 42rem.
+- **Body** (400, 0.9375rem atau 15px, 1.5): teks, isian, tombol, dan angka di tabel dashboard. Tombol dan label isian memakai ketebalan 500. Kalimat pembuka dibatasi 42rem.
 - **Label** (400, 0.875rem, 1.25rem): satuan, keterangan, kepala tabel, label status, dan isi tabel data. Ini ukuran terkecil di aplikasi.
+
+Di layar 1800px ke atas (proyektor dan monitor besar), ukuran dasarnya naik menjadi 120%. Karena semua ukuran memakai rem, huruf, jarak, dan lebar isi membesar bersama.
 
 ### Named Rules
 
 **Aturan Angka Sejajar.** Angka di tabel rata kanan, tidak terpotong baris, dan memakai angka selebar sama (`tabular-nums`).
 
-**Aturan Satu Satuan.** Semua angka dalam satu panel memakai satu satuan, yang ditulis di bawah judulnya ("Miliar US$"). Nilai lengkapnya muncul saat angka disorot.
+**Aturan Satu Satuan.** Semua angka dalam satu panel memakai satu satuan, yang ditulis di bawah judulnya ("Miliar US$"). Nilai yang terlalu kecil untuk satuan itu ditulis "kurang dari 0,1", bukan pindah satuan. Nilai lengkapnya muncul saat angka disorot, dan di panel neraca juga lewat "Lihat nilai lengkap" supaya bisa dibuka di HP.
+
+**Aturan Kata, Bukan Tanda.** Data yang tidak ada ditulis "Tidak ada data" dengan warna abu, bukan "-" atau nol.
+
+**Aturan Nama Indonesia.** Dashboard memakai nama produk dan negara dari `lang/id`. Nama resmi HS tetap tampil di rincian produk. Nama yang belum ada memakai nama aslinya.
 
 ## Layout
 
@@ -242,7 +248,7 @@ Tenang dan jelas, seperti tombol formulir.
 ### Chips
 
 - **Label status:** teks 14px dengan ketebalan 500, latar lembut, sudut 4px. Lima nada: `ok`, `wait`, `bad`, info (biru), dan polos (abu).
-- **Pilihan sebaris:** tahun dan ekspor/impor berada dalam satu bingkai 8px. Pilihan aktif berlatar Tinta dengan teks putih 600.
+- **Pilihan sebaris:** tahun dan ekspor/impor berada dalam satu bingkai 8px. Pilihan aktif berlatar Tinta dengan teks putih 600. Tingginya 44px di HP.
 - **Saringan hasil upload:** tombol biasa. Yang aktif bergaris biru dengan latar Biru Kertas.
 
 ### Cards / Containers
@@ -255,6 +261,7 @@ Tenang dan jelas, seperti tombol formulir.
 - **Style:** putih, garis `control`, sudut 8px, tinggi paling kecil 40px.
 - **Label:** di atas isian, ketebalan 500. Petunjuk di bawahnya berwarna abu 14px.
 - **Error:** garis menjadi merah dan pesannya tertulis di bawah isian. Keduanya terhubung untuk pembaca layar.
+- **Pilihan di dashboard:** tahun, produk, dan sumber langsung berlaku begitu dipilih, tanpa tombol. Produk dicari dengan mengetik nama atau kode HS.
 - **Placeholder:** #6b7583, hanya untuk contoh dan bukan pengganti label. Isian tanpa label yang terlihat tetap punya label untuk pembaca layar.
 
 ### Navigation
@@ -274,7 +281,7 @@ Tenang dan jelas, seperti tombol formulir.
 
 ### Baris Neraca
 
-Panel khas aplikasi ini: Ekspor − Impor = Surplus atau Defisit. Tanda hitungnya ikut tertulis dari 1280px; di bawah itu ketiganya bersusun dengan angka di kanan. Hasilnya paling besar dan berlatar Biru Kertas. Bila salah satu data tidak ada, neraca diganti kalimat penjelasan.
+Panel khas aplikasi ini: Ekspor − Impor = Surplus atau Defisit. Tanda hitungnya ikut tertulis dari 1280px; di bawah itu ketiganya bersusun dengan angka di kanan. Hasilnya paling besar dan berlatar Biru Kertas. Ketiganya memakai satu satuan, dan perubahan neraca ditulis dengan kata: "Turun US$6,0 miliar dari 2023". Bila salah satu data tidak ada, neraca diganti kalimat penjelasan.
 
 ### Grafik Ekspor dan Impor
 

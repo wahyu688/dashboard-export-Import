@@ -29,3 +29,10 @@ if (selectAll) {
     rows.forEach((row) => row.addEventListener('change', refresh));
     refresh();
 }
+
+// Dashboard: produk dan sumber langsung berlaku begitu dipilih, sama seperti tahun.
+const filters = document.querySelector('[data-autosubmit]');
+filters?.addEventListener('input', ({ target }) => {
+    const picked = target.matches('select') || [...(target.list?.options ?? [])].some((option) => option.value === target.value);
+    if (picked) filters.requestSubmit();
+});

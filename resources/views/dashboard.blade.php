@@ -1,21 +1,43 @@
+@use('App\Support\LocalName')
 @use('App\Support\Usd')
 @use('App\Support\UsdScale')
 @php
     $url = fn (array $change) => route('home', array_filter([...$choices, ...$change], fn ($value) => $value !== null));
     $now = $yearly[$year] ?? null;
     $before = $yearly[$year - 1] ?? null;
-    $short = fn (?string $value) => ($scale = UsdScale::for([$value]))->format(ltrim((string) $value, '-')) .'|'. $scale->word;
+    // Ekspor, impor, dan neraca memakai satu satuan supaya hitungannya terbaca. Arahnya ditulis dengan kata, jadi tanpa minus.
+    $unit = UsdScale::for([$now?->export, $now?->import]);
+    $amount = function (string $value) use ($unit): array {
+        $text = $unit->format(ltrim($value, '-'));
+
+        return $text === '0,0' && bccomp($value, '0', 2) !== 0 ? ['kurang dari ', '0,1'] : ['', $text];
+    };
     $side = fn (string $balance) => bccomp($balance, '0', 2) < 0 ? 'Defisit' : 'Surplus';
+    $balanceNews = function (string $from, string $to) use ($amount, $side, $unit, $year): string {
+        $before = $year - 1;
+        if ($side($from) !== $side($to)) {
+            return "{$before}: ".Str::lower($side($from)).' '.implode('US$', $amount($from))." {$unit->word}";
+        }
+        $change = bcsub(ltrim($to, '-'), ltrim($from, '-'), 2);
+
+        return match (bccomp($change, '0', 2)) {
+            0 => "Sama dengan {$before}",
+            1 => 'Naik '.implode('US$', $amount($change))." {$unit->word} dari {$before}",
+            -1 => 'Turun '.implode('US$', $amount($change))." {$unit->word} dari {$before}",
+        };
+    };
+    $productLabel = $product ? LocalName::product($product->hs_code, $product->name) : null;
     $firstYear = $years->first();
 @endphp
 <x-layout title="Dashboard">
     <div class="mb-6 flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
         <div class="max-w-2xl">
-            <h1 class="page-title">Perdagangan Indonesia {{ $year }}</h1>
+            <h1 class="page-title">Perdagangan Indonesia {{ $year }}{{ $product ? ': '.($productLabel === $product->name ? "HS {$product->hs_code}" : $productLabel) : '' }}</h1>
             @if ($product)
                 <p class="mt-1 font-medium">HS {{ $product->hs_code }} {{ $product->name }}</p>
+                <p class="mt-1"><a class="link inline-block py-1" href="{{ $url(['product' => null, 'compare' => null]) }}">Lihat semua produk</a></p>
             @endif
-            <p class="mt-1 text-muted">Dengan {{ $partner_count }} negara mitra, dari data yang sudah disetujui. Angka dibulatkan.</p>
+            <p class="mt-1 text-pretty text-muted">Dengan {{ $partner_count }} negara mitra, dari data yang sudah disetujui{{ $last_approved ? ', terakhir '.$last_approved->timezone(config('trade.display_timezone'))->translatedFormat('j F Y') : '' }}. Angka dibulatkan.</p>
         </div>
 
         <div class="flex w-full flex-wrap gap-2.5 sm:w-auto">
@@ -23,33 +45,39 @@
                 <nav aria-label="Tahun" class="flex w-full overflow-x-auto rounded-lg border border-control bg-white p-0.5 sm:w-auto">
                     @foreach ($years as $option)
                         <a href="{{ $url(['year' => $option]) }}" @if ($option === $year) aria-current="true" @endif
-                            @class(['flex min-h-9 flex-1 items-center justify-center rounded-md px-3.5 tabular-nums', 'bg-ink font-semibold text-white' => $option === $year, 'hover:bg-page' => $option !== $year])>{{ $option }}</a>
+                            @class(['flex min-h-11 flex-1 items-center justify-center rounded-md px-3.5 tabular-nums sm:min-h-9', 'bg-ink font-semibold text-white' => $option === $year, 'hover:bg-page' => $option !== $year])>{{ $option }}</a>
                     @endforeach
                 </nav>
             @endif
-            <form method="GET" class="flex w-full flex-wrap gap-2.5 sm:w-auto">
+            <form method="GET" data-autosubmit class="flex w-full flex-wrap gap-2.5 sm:w-auto">
                 @foreach (['year' => $year, 'flow' => $choices['flow'] ?? null, 'compare' => $choices['compare'] ?? null] as $name => $value)
                     @if ($value)
                         <input type="hidden" name="{{ $name }}" value="{{ $value }}">
                     @endif
                 @endforeach
                 <label for="product" class="sr-only">Produk</label>
-                <select id="product" name="product" class="input flex-1 sm:w-52 sm:flex-none">
-                    <option value="">Semua produk</option>
+                <input id="product" name="product" type="search" list="daftar-produk" autocomplete="off" placeholder="Cari produk, misalnya kopi" aria-describedby="langsung"
+                    value="{{ $unknownProduct ?? ($product ? "{$product->hs_code} - ".Str::limit($productLabel, 60) : '') }}" class="input sm:w-64">
+                <datalist id="daftar-produk">
                     @foreach ($products as $code => $name)
-                        <option value="{{ $code }}" @selected((string) $code === $product?->hs_code)>{{ $code }} {{ Str::limit($name, 60) }}</option>
+                        <option value="{{ $code }} - {{ Str::limit(LocalName::product($code, $name), 60) }}"></option>
                     @endforeach
-                </select>
+                </datalist>
                 <label for="source" class="sr-only">Sumber</label>
-                <select id="source" name="source" class="input flex-1 sm:w-68 sm:flex-none">
+                <select id="source" name="source" aria-describedby="langsung" class="input sm:w-68">
                     @foreach ($sources as $code => $name)
                         <option value="{{ $code }}" @selected($code === $source->code)>{{ $name }}</option>
                     @endforeach
                 </select>
-                <button class="btn w-full sm:w-auto">Terapkan</button>
+                <span id="langsung" class="sr-only">Halaman langsung berganti setelah dipilih.</span>
+                <noscript><button class="btn w-full sm:w-auto">Terapkan</button></noscript>
             </form>
         </div>
     </div>
+
+    @if ($unknownProduct !== null)
+        <p role="status" class="mb-6 rounded-lg bg-wait-soft px-4 py-3 font-medium text-wait">Produk "{{ $unknownProduct }}" tidak ditemukan, jadi yang tampil semua produk. Ketik nama atau kode HS, lalu pilih dari saran yang muncul.</p>
+    @endif
 
     @if ($source->isSample())
         <p role="status" class="mb-6 rounded-lg bg-wait-soft px-4 py-3 font-medium text-wait">Sumber ini berisi data contoh dari soal, bukan nilai perdagangan sebenarnya.</p>
@@ -69,9 +97,9 @@
                     @if ($now->$kind === null)
                         <p class="text-lg text-muted">Tidak ada data</p>
                     @else
-                        @php([$figure, $word] = explode('|', $short($now->$kind)))
+                        @php([$prefix, $figure] = $amount($now->$kind))
                         <div class="text-right xl:text-left">
-                            <p class="whitespace-nowrap" title="{{ Usd::format($now->$kind) }}"><span class="text-2xl font-bold tracking-tight xl:text-4xl 2xl:text-[2.75rem] 2xl:leading-13">US${{ $figure }}</span> <span class="ml-0.5 text-muted xl:text-lg">{{ $word }}</span></p>
+                            <p class="whitespace-nowrap" title="{{ Usd::format($now->$kind) }}"><span class="text-muted">{{ $prefix }}</span><span class="text-2xl font-bold tracking-tight xl:text-4xl 2xl:text-[2.75rem] 2xl:leading-13">US${{ $figure }}</span> <span class="ml-0.5 text-muted xl:text-lg">{{ $unit->word }}</span></p>
                             @if ($before?->$kind && $change = Usd::percentChange($before->$kind, $now->$kind))
                                 <p class="text-sm text-muted">{{ $change }} dari {{ $year - 1 }}</p>
                             @endif
@@ -85,16 +113,25 @@
                     <p class="font-semibold">Neraca</p>
                     <p class="text-muted">Belum bisa dihitung, data {{ $now->export === null ? 'ekspor' : 'impor' }} tidak ada.</p>
                 @else
-                    @php([$figure, $word] = explode('|', $short($now->balance)))
+                    @php([$prefix, $figure] = $amount($now->balance))
                     <p class="font-semibold">{{ $side($now->balance) }}</p>
                     <div class="text-right xl:text-left">
-                        <p class="whitespace-nowrap" title="{{ Usd::format($now->balance) }}"><span class="text-3xl font-bold tracking-tight xl:text-[2.75rem] xl:leading-13 2xl:text-[3.25rem] 2xl:leading-14">US${{ $figure }}</span> <span class="ml-0.5 text-muted xl:text-lg">{{ $word }}</span></p>
+                        <p class="whitespace-nowrap" title="{{ Usd::format($now->balance) }}"><span class="text-muted">{{ $prefix }}</span><span class="text-3xl font-bold tracking-tight xl:text-[2.75rem] xl:leading-13 2xl:text-[3.25rem] 2xl:leading-14">US${{ $figure }}</span> <span class="ml-0.5 text-muted xl:text-lg">{{ $unit->word }}</span></p>
                         @if ($before?->balance !== null)
-                            <p class="text-sm text-muted">{{ $year - 1 }}: {{ Str::lower($side($before->balance)) }} US${{ str_replace('|', ' ', $short($before->balance)) }}</p>
+                            <p class="text-sm text-muted">{{ $balanceNews($before->balance, $now->balance) }}</p>
                         @endif
                     </div>
                 @endif
             </div>
+            <details class="border-t border-line px-6 text-sm xl:col-span-full">
+                <summary class="link flex min-h-11 cursor-pointer items-center">Lihat nilai lengkap</summary>
+                <dl class="grid max-w-md grid-cols-[auto_1fr] gap-x-6 gap-y-1 pb-4">
+                    @foreach (['Ekspor' => $now->export, 'Impor' => $now->import, $now->balance === null ? 'Neraca' : $side($now->balance) => $now->balance] as $label => $value)
+                        <dt class="text-muted">{{ $label }}</dt>
+                        <dd class="num">{{ $value === null ? 'Tidak ada data' : Usd::format(ltrim($value, '-')) }}</dd>
+                    @endforeach
+                </dl>
+            </details>
         </section>
 
         <div class="mb-6 grid gap-6 xl:grid-cols-2">
@@ -115,7 +152,7 @@
                 <div class="mb-3 flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
                     <div>
                         <h2 id="mitra" class="panel-title">{{ $partners->count() === 5 ? 'Lima mitra' : 'Mitra' }} terbesar</h2>
-                        <p class="text-sm text-muted">{{ $scale->unit() }}, {{ $year }}. Urut dari ekspor ditambah impor.</p>
+                        <p class="text-sm text-muted">{{ $scale->unit() }}, {{ $year }}. Menurut ekspor + impor.</p>
                     </div>
                     <p class="flex gap-4 text-sm text-muted"><x-flow-key flow="export" /><x-flow-key flow="import" /></p>
                 </div>
@@ -134,11 +171,11 @@
                                                 <span aria-hidden="true" class="h-3 min-w-0.5 rounded-r-sm {{ $kind === 'export' ? 'bg-export' : 'bg-import' }}" style="width: calc((100% - 3rem) * {{ round((float) $partner->$kind / $largest, 4) }})"></span>
                                             @endif
                                             <span class="sr-only">{{ $label }}</span>
-                                            <span title="{{ Usd::format($partner->$kind) }}">{{ $scale->format($partner->$kind) }}</span>
+                                            <span @if ($partner->$kind === null) class="text-muted" @else title="{{ Usd::format($partner->$kind) }}" @endif>{{ $scale->format($partner->$kind) }}</span>
                                         </span>
                                     @endforeach
                                 </td>
-                                <td class="num font-semibold" title="{{ Usd::format($partner->balance) }}">{{ $scale->format($partner->balance, signed: true) }}</td>
+                                <td @class(['num', 'font-semibold' => $partner->balance !== null, 'text-sm whitespace-normal text-muted' => $partner->balance === null]) @if ($partner->balance !== null) title="{{ Usd::format($partner->balance) }}" @endif>{{ $scale->format($partner->balance, signed: true) }}</td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -158,7 +195,7 @@
                 <nav aria-label="Jenis perdagangan" class="flex rounded-lg border border-control p-0.5 text-sm">
                     @foreach (App\Enums\TradeFlow::cases() as $option)
                         <a href="{{ $url(['flow' => $option->value]) }}#produk" @if ($option === $flow) aria-current="true" @endif
-                            @class(['flex min-h-8 items-center rounded-md px-3', 'bg-ink font-semibold text-white' => $option === $flow, 'hover:bg-page' => $option !== $flow])>{{ $option->label() }}</a>
+                            @class(['flex min-h-11 items-center rounded-md px-3 sm:min-h-8', 'bg-ink font-semibold text-white' => $option === $flow, 'hover:bg-page' => $option !== $flow])>{{ $option->label() }}</a>
                     @endforeach
                 </nav>
             </div>
@@ -183,14 +220,16 @@
                             <tr>
                                 <th scope="row">
                                     <a href="{{ $url(['product' => $row->hs_code, 'compare' => null]) }}" title="{{ $row->name }}" @if ($row->hs_code === $product?->hs_code) aria-current="true" @endif
-                                        class="group block pr-3"><span class="line-clamp-2 leading-snug group-hover:text-accent group-hover:underline group-aria-[current]:text-accent">{{ $row->name }}</span><span class="block text-sm font-normal text-muted">HS {{ $row->hs_code }}</span></a>
+                                        class="group block pr-3"><span class="line-clamp-2 leading-snug group-hover:text-accent group-hover:underline group-aria-[current]:text-accent">{{ $row->label }}</span><span class="block text-sm font-normal text-muted">HS {{ $row->hs_code }}</span></a>
                                 </th>
                                 <td><x-spark :values="$row->values" :years="$years" :year="$year" :flow="$flow" /></td>
                                 @foreach ($years as $option)
-                                    <td @class(['num', 'font-semibold' => $option === $year, 'hidden sm:table-cell' => $option !== $year]) title="{{ Usd::format($row->values[$option] ?? null) }}">{{ $scale->format($row->values[$option] ?? null) }}</td>
+                                    @php($value = $row->values[$option] ?? null)
+                                    <td @class(['num', 'font-semibold' => $option === $year, 'hidden sm:table-cell' => $option !== $year, 'text-sm whitespace-normal text-muted' => $value === null]) @if ($value !== null) title="{{ Usd::format($value) }}" @endif>{{ $scale->format($value) }}</td>
                                 @endforeach
                                 @if ($year !== $firstYear)
-                                    <td class="num hidden sm:table-cell xl:max-[1400px]:hidden">{{ Usd::percentChange($row->values[$firstYear] ?? null, $row->values[$year]) ?? '-' }}</td>
+                                    @php($change = Usd::percentChange($row->values[$firstYear] ?? null, $row->values[$year]))
+                                    <td @class(['num hidden sm:table-cell xl:max-[1400px]:hidden', 'text-sm whitespace-normal text-muted' => $change === null])>{{ $change ?? 'Tidak ada pembanding' }}</td>
                                 @endif
                             </tr>
                         @endforeach
@@ -208,7 +247,7 @@
                     @if ($comparison->data_group === App\Models\Source::SAMPLE_GROUP)
                         <p class="mt-1 text-sm text-muted"><x-badge tone="wait">Data contoh</x-badge> Angka dari soal, bukan nilai perdagangan sebenarnya.</p>
                     @endif
-                    @php($describe = fn ($item) => "{$item->flow->label()} HS {$item->hs_code} ".($item->flow->value === 'export' ? 'ke' : 'dari')." {$item->partner}, {$item->year}")
+                    @php($describe = fn ($item) => "{$item->flow->label()} HS {$item->hs_code} ".($item->flow->value === 'export' ? 'ke' : 'dari').' '.LocalName::country($item->partner_iso3, $item->partner).", {$item->year}")
                     @if ($comparisons->count() > 1)
                         <form method="GET" action="#sumber" class="mt-3 flex gap-2.5">
                             @foreach (['year' => $year, ...collect($choices)->except(['year', 'compare'])] as $name => $value)
@@ -225,7 +264,7 @@
                     @else
                         <p class="mt-1 font-medium">{{ $describe($comparison) }}</p>
                     @endif
-                    <p class="mt-2 line-clamp-1 text-sm text-muted" title="{{ $comparison->product }}">{{ $comparison->product }}</p>
+                    <p class="mt-2 line-clamp-1 text-sm text-muted" title="{{ $comparison->product }}">{{ LocalName::product($comparison->hs_code, $comparison->product) }}</p>
 
                     @php($reference = $comparedValues->first())
                     @php($changes = $comparedValues->skip(1)->map(fn ($row) => Usd::percentChange($reference->value_usd, $row->value_usd)))
@@ -251,12 +290,17 @@
 
             <section aria-labelledby="tanya" class="panel p-6">
                 <h2 id="tanya" class="panel-title">Tanya data ini</h2>
-                <p class="mt-1 mb-3 text-sm text-muted">Jawaban dihitung dari data yang sudah disetujui.</p>
-                <x-ask-form :source="$source" />
+                @if ($askReady)
+                    <p class="mt-1 mb-3 text-sm text-muted">Jawaban dihitung dari data yang sudah disetujui.</p>
+                    <x-ask-form :source="$source" />
+                @else
+                    <p class="mt-1 text-muted">Belum bisa dipakai karena layanan AI belum diaktifkan oleh pengelola aplikasi.</p>
+                @endif
             </section>
 
             <section aria-labelledby="status" class="panel p-6">
-                <h2 id="status" class="panel-title mb-3">Status verifikasi</h2>
+                <h2 id="status" class="panel-title">Status verifikasi</h2>
+                <p class="mb-3 text-sm text-muted">Jumlah data dari semua sumber.</p>
                 <dl class="flex justify-between gap-4">
                     @foreach (['pending' => ['wait', 'Menunggu', 'pending'], 'approved' => ['ok', 'Disetujui', 'terbit'], 'rejected' => ['bad', 'Ditolak', 'ditolak']] as $status => [$tone, $label, $filter])
                         <div class="flex flex-col-reverse items-start gap-1">

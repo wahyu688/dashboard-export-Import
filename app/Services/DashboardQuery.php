@@ -9,6 +9,8 @@ use App\Models\Product;
 use App\Models\Source;
 use App\Models\TradeRecord;
 use App\Models\TradeRecordVersion;
+use App\Support\LocalName;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -44,32 +46,34 @@ class DashboardQuery
      * neracanya ikut null: selisih dengan data yang tidak ada akan menyesatkan.
      *
      * @param  Collection<int, int>  $years
-     * @return array{yearly: Collection<int, object>, partners: Collection<int, object>, partner_count: int}
+     * @return array{yearly: Collection<int, object>, partners: Collection<int, object>, partner_count: int, last_approved: ?CarbonImmutable}
      */
     public function summary(Source $source, ?Product $product, Collection $years, int $year): array
     {
         $rows = $this->withValues($source)
             ->when($product, fn (Builder $query) => $query->where('r.product_id', $product->id))
             ->groupBy('r.year', 'r.flow', 'r.partner_id')
-            ->get(['r.year', 'r.flow', 'r.partner_id', DB::raw('SUM(v.value_usd) AS value')]);
+            ->get(['r.year', 'r.flow', 'r.partner_id', DB::raw('SUM(v.value_usd) AS value'), DB::raw('MAX(v.reviewed_at) AS reviewed_at')]);
+        $approved = $rows->max('reviewed_at');
 
         $thisYear = $rows->where('year', $year)->groupBy('partner_id');
         $partners = $thisYear->map(fn (Collection $group) => $this->balance($group))
             ->sortBy([fn ($a, $b) => bccomp($b->total, $a->total, 2)])
             ->take(self::TOP);
-        $names = Country::whereKey($partners->keys())->pluck('name', 'id');
+        $names = Country::findMany($partners->keys())->mapWithKeys(fn (Country $country) => [$country->id => LocalName::country($country->iso3, $country->name)]);
 
         return [
             'yearly' => $years->mapWithKeys(fn (int $y) => [$y => $this->balance($rows->where('year', $y))]),
             'partners' => $partners->each(fn (object $row, int $id) => $row->name = $names[$id])->values(),
             'partner_count' => $thisYear->count(),
+            'last_approved' => $approved ? CarbonImmutable::parse($approved) : null,
         ];
     }
 
     /**
      * Lima produk terbesar pada tahun terpilih, beserta nilainya di semua tahun.
      *
-     * @return Collection<int, object{hs_code: string, name: string, values: Collection<int, string>}>
+     * @return Collection<int, object{hs_code: string, name: string, label: string, values: Collection<int, string>}>
      */
     public function topProducts(Source $source, TradeFlow $flow, int $year): Collection
     {
@@ -85,6 +89,7 @@ class DashboardQuery
         return $ids->map(fn (int $id) => (object) [
             'hs_code' => $products[$id]->hs_code,
             'name' => $products[$id]->name,
+            'label' => LocalName::product($products[$id]->hs_code, $products[$id]->name),
             'values' => $values[$id]->pluck('value', 'year'),
         ]);
     }
@@ -109,13 +114,13 @@ class DashboardQuery
             ->when($partnerId, fn (Builder $query) => $query->where('r.partner_id', $partnerId))
             ->when($year, fn (Builder $query) => $query->where('r.year', $year))
             ->when($flow, fn (Builder $query) => $query->where('r.flow', $flow->value))
-            ->groupBy('s.data_group', 'r.partner_id', 'r.product_id', 'r.year', 'r.flow', 'c.name', 'p.hs_code', 'p.name')
+            ->groupBy('s.data_group', 'r.partner_id', 'r.product_id', 'r.year', 'r.flow', 'c.name', 'c.iso3', 'p.hs_code', 'p.name')
             ->havingRaw('COUNT(*) > 1')
             ->orderByRaw('(MAX(v.value_usd) - MIN(v.value_usd)) / NULLIF(MIN(v.value_usd), 0) DESC')->orderByRaw('MIN(r.id)')
             ->limit(self::MAX_COMPARISONS)
             ->get([
                 DB::raw('MIN(r.id) AS id'), 's.data_group', 'r.partner_id', 'r.product_id', 'r.year', 'r.flow',
-                'c.name AS partner', 'p.hs_code', 'p.name AS product',
+                'c.name AS partner', 'c.iso3 AS partner_iso3', 'p.hs_code', 'p.name AS product',
             ])
             ->each(fn (object $row) => $row->flow = TradeFlow::from($row->flow));
     }

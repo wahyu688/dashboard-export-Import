@@ -39,7 +39,7 @@ final readonly class UsdScale
     public function format(string|int|float|null $value, bool $signed = false): string
     {
         if ($value === null) {
-            return '-';
+            return 'Tidak ada data';
         }
 
         $text = number_format((float) $value / $this->divisor, 1, ',', '.');
