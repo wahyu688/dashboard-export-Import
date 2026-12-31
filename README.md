@@ -4,7 +4,7 @@ Prototipe sistem informasi untuk mengelola data perdagangan internasional dari b
 
 Dibuat dengan Laravel 13 dan MariaDB untuk technical test magang Fullstack Developer 2027.
 
-**Status:** sudah ada database, query SQL, login dengan tiga peran, daftar dan riwayat data, input manual, revisi, upload file, verifikasi, REST API, dashboard, dan Tanya data (fitur AI). Tanya data membutuhkan `GEMINI_API_KEY`, dan pengujiannya dengan Gemini sungguhan belum dijalankan.
+**Status:** sudah ada database, query SQL, login dengan tiga peran, daftar dan riwayat data, input manual, revisi, upload file, verifikasi, REST API, dashboard, dan Tanya data (fitur AI). Tanya data membutuhkan `GEMINI_API_KEY` dan sudah diuji dengan Gemini sungguhan (31 Desember 2026).
 
 ## Menjalankan
 

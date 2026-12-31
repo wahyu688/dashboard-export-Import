@@ -38,7 +38,7 @@ Ada tiga hasil yang dibedakan:
    Bila ada yang tidak cocok, pertanyaan tidak dijawab.
 3. **Pilihan yang dipakai selalu ditampilkan** di bawah jawaban, dengan jumlah data dan tautan ke daftar datanya. Ini penting untuk produk: nama produk ke kode HS adalah tebakan AI yang tidak bisa dipastikan aplikasi, jadi nama HS resminya ditampilkan supaya bisa dinilai pembaca.
 4. **Tes otomatis** (`tests/Feature/AskTest.php`) membandingkan jawaban dengan SQL terpisah dan mencoba isian AI yang salah.
-5. **Uji dengan AI sungguhan**: `php artisan tanya:uji` mengirim 17 pertanyaan tetap dan mencocokkan pilihannya. Jalankan setelah mengganti model atau petunjuk. Lamanya satu sampai dua menit.
+5. **Uji dengan AI sungguhan**: `php artisan tanya:uji` mengirim 18 pertanyaan tetap dan mencocokkan pilihannya. Jalankan setelah mengganti model atau petunjuk. Lamanya satu sampai dua menit. Hasil 31 Desember 2026 dengan `gemini-3.5-flash-lite`: 18 dari 18 sesuai.
 6. **Riwayat** di tabel `ai_questions` menyimpan pertanyaan, isian mentah AI, dan hasil pemeriksaannya. Angka jawaban tidak disimpan, melainkan dihitung ulang setiap dibuka.
 
 ## Mengaktifkan
