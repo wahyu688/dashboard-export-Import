@@ -14,7 +14,7 @@
 
     <form method="GET" role="search" class="panel mb-6 grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4">
         <x-field name="q" label="Produk" class="lg:col-span-2">
-            <input id="q" name="q" type="search" class="input" value="{{ $filters['q'] ?? '' }}" placeholder="Kode HS atau nama, misalnya 1511 atau palm oil">
+            <input id="q" name="q" type="search" class="input" value="{{ $filters['q'] ?? '' }}" placeholder="Kode HS atau nama, misalnya 1511 atau minyak sawit">
         </x-field>
         <x-field name="partner" label="Mitra">
             <x-select name="partner" :options="$partners" :selected="$filters['partner'] ?? null" placeholder="Semua negara" />
@@ -74,9 +74,9 @@
                         <tr>
                             <td class="min-w-48">
                                 <span class="font-medium tabular-nums">{{ $record->product->hs_code }}</span>
-                                <span class="line-clamp-2 text-muted">{{ $record->product->name }}</span>
+                                <span class="line-clamp-2 text-muted" title="{{ $record->product->name }}">{{ $record->product->label }}</span>
                             </td>
-                            <td>{{ $record->partner->name }}</td>
+                            <td>{{ $record->partner->label }}</td>
                             <td class="tabular-nums">{{ $record->year }}</td>
                             <td>{{ $record->flow->label() }}</td>
                             <td class="min-w-28">{{ $record->source->label }}</td>
@@ -88,7 +88,7 @@
                             </td>
                             @if ($seesAll)
                                 <td><x-record-status :record="$record" /></td>
-                                <td><a class="link" href="{{ route('trades.show', $record) }}">Riwayat<span class="sr-only"> {{ $record->product->hs_code }} {{ $record->partner->name }} {{ $record->year }}</span></a></td>
+                                <td><a class="link" href="{{ route('trades.show', $record) }}">Riwayat<span class="sr-only"> {{ $record->product->hs_code }} {{ $record->partner->label }} {{ $record->year }}</span></a></td>
                             @endif
                         </tr>
                     @endforeach

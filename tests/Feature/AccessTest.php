@@ -81,7 +81,7 @@ class AccessTest extends TestCase
         $viewer->get('/data?status=pending')->assertDontSee('880.000');
 
         TradeRecord::query()->update(['published_version_id' => null]);
-        $viewer->get('/data')->assertSee('Tidak ada data yang cocok')->assertDontSee('China');
+        $viewer->get('/data')->assertSee('Tidak ada data yang cocok')->assertDontSee('Tiongkok');
     }
 
     public function test_error_pages_are_in_indonesian(): void

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\VersionStatus;
 use App\Models\Product;
 use App\Models\TradeRecord;
+use App\Support\LocalName;
 use Illuminate\Database\Eloquent\Builder;
 
 /** Pencarian, filter, dan urutan untuk daftar data. */
@@ -59,6 +60,7 @@ class TradeListQuery
     {
         $like = addcslashes($term, '%_\\');
 
-        return Product::where('hs_code', 'like', "{$like}%")->orWhere('name', 'like', "%{$like}%")->pluck('id')->all();
+        return Product::where('hs_code', 'like', "{$like}%")->orWhere('name', 'like', "%{$like}%")
+            ->orWhereIn('hs_code', LocalName::hsCodesContaining($term))->pluck('id')->all();
     }
 }

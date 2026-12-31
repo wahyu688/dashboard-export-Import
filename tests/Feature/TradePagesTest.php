@@ -130,12 +130,17 @@ class TradePagesTest extends TestCase
         $this->assertSame(6, $total(''));
         $this->assertSame(3, $total('q=1511'));
         $this->assertSame(3, $total('q=palm'));
+        $this->assertSame(3, $total('q=SAWIT'));
         $this->assertSame(0, $total('q=%25'));
         $this->assertSame(1, $total('flow=import'));
         $this->assertSame(1, $total('status=pending'));
         $this->assertSame(2, $total('year=2023'));
         $this->assertSame(1, $total('year=2023&q=2701'));
         $this->assertSame(6, $total('sort=ngawur&year[]=1&flow=x'));
+
+        // Nama Indonesia tampil di daftar dan detail; nama resmi HS tetap bisa dilihat di detail.
+        $this->get('/data')->assertSee('Minyak sawit')->assertSee('Tiongkok')->assertDontSee('>China<', false);
+        $this->get(route('trades.show', TradeRecord::first()))->assertSee('Minyak sawit / Palm oil');
 
         $values = $this->get('/data?sort=nilai_desc')->viewData('records')->map(fn ($record) => $record->publishedVersion->value_usd)->all();
         $this->assertSame(['870000.00', '850000.00', '750000.00', '700000.00', '650000.00', '150000.00'], $values);

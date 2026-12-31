@@ -33,7 +33,7 @@
             <x-input name="hs_code" list="daftar-produk" autocomplete="off" required hinted />
             <datalist id="daftar-produk">
                 @foreach ($products as $product)
-                    <option value="{{ $product->hs_code }} - {{ Str::limit($product->name, 80) }}"></option>
+                    <option value="{{ $product->hs_code }} - {{ Str::limit($product->full_name, 80) }}"></option>
                 @endforeach
             </datalist>
         </x-field>

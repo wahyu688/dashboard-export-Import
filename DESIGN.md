@@ -200,7 +200,7 @@ Di layar 1800px ke atas (proyektor dan monitor besar), ukuran dasarnya naik menj
 
 **Aturan Kata, Bukan Tanda.** Data yang tidak ada ditulis "Tidak ada data" dengan warna abu, bukan "-" atau nol.
 
-**Aturan Nama Indonesia.** Dashboard memakai nama produk dan negara dari `lang/id`. Nama resmi HS tetap tampil di rincian produk. Nama yang belum ada memakai nama aslinya.
+**Aturan Nama Indonesia.** Semua halaman memakai nama produk dan negara dari `lang/id` lewat `->label`. Nama resmi HS tetap tampil di rincian produk. File upload, templatenya, dan API tetap memakai nama asli. Nama yang belum ada memakai nama aslinya.
 
 ## Layout
 

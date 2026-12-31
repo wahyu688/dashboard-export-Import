@@ -8,6 +8,7 @@ use App\Models\Country;
 use App\Models\Product;
 use App\Models\Source;
 use App\Services\DashboardQuery;
+use App\Support\LocalName;
 use App\Support\Usd;
 use App\Support\UsdScale;
 use Illuminate\Database\Query\Builder;
@@ -49,8 +50,8 @@ class AnswerQuery
             'Perdagangan' => match ($question->flow) {
                 'export' => 'Ekspor', 'import' => 'Impor', default => 'Neraca (ekspor dikurangi impor)'
             },
-            'Mitra' => $partner->name ?? 'Semua negara mitra',
-            'Produk' => $product ? "HS {$product->hs_code} {$product->name}" : 'Semua produk',
+            'Mitra' => $partner->label ?? 'Semua negara mitra',
+            'Produk' => $product ? "HS {$product->hs_code} {$product->full_name}" : 'Semua produk',
             'Tahun' => match ($question->type) {
                 QuestionType::Trend => "{$years->first()} sampai {$years->last()}",
                 QuestionType::Growth => "{$from} ke {$to}",
@@ -218,8 +219,8 @@ class AnswerQuery
         $facts = [
             'Pencarian' => $question->type->label(),
             'Perdagangan' => $flow?->label() ?? 'Ekspor dan impor',
-            'Mitra' => $partner->name ?? 'Semua negara mitra',
-            'Produk' => $product ? "HS {$product->hs_code} {$product->name}" : 'Semua produk',
+            'Mitra' => $partner->label ?? 'Semua negara mitra',
+            'Produk' => $product ? "HS {$product->hs_code} {$product->full_name}" : 'Semua produk',
             'Tahun' => (string) ($question->year ?? 'Semua tahun'),
         ];
         $compared = $this->data->comparisons($product, $partner?->id, $question->year, $flow)
@@ -240,7 +241,7 @@ class AnswerQuery
             $reference = $item->values->first();
 
             return $item->values->map(fn (object $row, int $i) => [
-                'label' => $i === 0 ? "{$item->flow->label()} HS {$item->hs_code} ".($item->flow === TradeFlow::Export ? 'ke' : 'dari')." {$item->partner}, {$item->year}" : '',
+                'label' => $i === 0 ? "{$item->flow->label()} HS {$item->hs_code} ".($item->flow === TradeFlow::Export ? 'ke' : 'dari').' '.LocalName::country($item->partner_iso3, $item->partner).", {$item->year}" : '',
                 'cells' => [$row->source, Usd::format($row->value_usd), $i === 0 ? 'Acuan' : (Usd::percentChange($reference->value_usd, $row->value_usd) ?? '-')],
             ]);
         })->values()->all();
@@ -300,19 +301,25 @@ class AnswerQuery
     private function scope(?Country $partner, ?Product $product, string $flow): string
     {
         return ($product ? " HS {$product->hs_code}" : '')
-            .($partner ? ' '.['export' => 'ke', 'import' => 'dari', 'balance' => 'dengan'][$flow]." {$partner->name}" : '');
+            .($partner ? ' '.['export' => 'ke', 'import' => 'dari', 'balance' => 'dengan'][$flow]." {$partner->label}" : '');
     }
 
-    /** Nama resmi HS panjang, jadi di kalimat cukup bagian depannya. Nama lengkapnya ada di tabel. */
+    /** Nama resmi HS panjang, jadi di kalimat cukup bagian depannya. Nama Indonesia sudah pendek dan dipakai utuh. */
     private function entity(object $row, string $by): string
     {
-        return $by === 'product' ? "HS {$row->code} ".Str::limit(preg_split('/\s*["(;,]/', $row->name)[0], 70) : $row->name;
+        $label = $this->rowLabel($row, $by)['label'];
+        if ($by !== 'product') {
+            return $label;
+        }
+
+        return "HS {$row->code} ".($label === $row->name ? Str::limit(preg_split('/\s*["(;,]/', $label)[0], 70) : $label);
     }
 
     /** @return array{label: string, detail?: string} */
     private function rowLabel(object $row, string $by): array
     {
-        return $by === 'product' ? ['label' => $row->name, 'detail' => "HS {$row->code}"] : ['label' => $row->name];
+        return $by === 'product' ? ['label' => LocalName::product($row->code, $row->name), 'detail' => "HS {$row->code}"]
+            : ['label' => LocalName::country($row->code, $row->name)];
     }
 
     private function amount(string $flow, string $value, bool $plain = false): string

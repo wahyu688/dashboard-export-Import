@@ -4,7 +4,7 @@
 
     <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-            <h1 class="page-title">{{ $record->flow->label() }} HS {{ $record->product->hs_code }}, {{ $record->partner->name }} {{ $record->year }}</h1>
+            <h1 class="page-title">{{ $record->flow->label() }} HS {{ $record->product->hs_code }}, {{ $record->partner->label }} {{ $record->year }}</h1>
             <div class="mt-2"><x-record-status :record="$record" /></div>
         </div>
         @can('review-trades')

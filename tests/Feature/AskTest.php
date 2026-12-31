@@ -104,7 +104,7 @@ class AskTest extends TestCase
         $total = $this->publishedSum("c.iso3 = 'JPN' AND r.flow = 'export' AND r.year = 2024");
 
         $this->ask('Berapa nilai ekspor Indonesia ke Jepang pada 2024?', [...self::JAPAN, 'year' => 2024])
-            ->assertSee('Ekspor Indonesia ke Japan tahun 2024 sebesar')->assertSee($this->usd($total))->assertDontSee('9.999.999');
+            ->assertSee('Ekspor Indonesia ke Jepang tahun 2024 sebesar')->assertSee($this->usd($total))->assertDontSee('9.999.999');
     }
 
     public function test_pending_revision_does_not_change_the_answer_until_approved(): void
@@ -155,7 +155,7 @@ class AskTest extends TestCase
         $this->assertSame(['HS 4001', 'HS 0901'], $rows('Produk ekspor terbesar ke Australia 2024', ['type' => 'ranking', 'year' => 2024]));
         $this->assertSame(['HS 0901'], $rows('1 produk ekspor terkecil ke Australia 2024', ['type' => 'ranking', 'year' => 2024, 'order' => 'lowest', 'limit' => 1]));
         $this->assertSame(['HS 0901', 'HS 4001'], $rows('Produk apa yang pertumbuhan ekspornya tertinggi ke Australia?', ['type' => 'growth']));
-        $this->get('/tanya/'.AiQuestion::latest('id')->value('id'))->assertSee('+2.900,0%')->assertSee('-50,0%')->assertSee('2023 ke 2024');
+        $this->get('/tanya/'.AiQuestion::latest('id')->value('id'))->assertSee('adalah HS 0901 Kopi, +2.900,0%')->assertSee('-50,0%')->assertSee('2023 ke 2024');
     }
 
     public function test_growth_in_the_dataset_ignores_tiny_starting_values(): void

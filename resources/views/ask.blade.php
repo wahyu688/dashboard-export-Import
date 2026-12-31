@@ -4,7 +4,7 @@
         'Produk apa yang pertumbuhan ekspornya tertinggi?',
         'Apakah terdapat perbedaan nilai antar sumber?',
         'Mitra impor terbesar 2024',
-        'Neraca dengan China dari tahun ke tahun',
+        'Neraca dengan Tiongkok dari tahun ke tahun',
     ];
 @endphp
 <x-layout title="Tanya data">

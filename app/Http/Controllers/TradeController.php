@@ -29,7 +29,7 @@ class TradeController extends Controller
             'records' => $list->build($filters, $seesAll)->paginate(25)->withQueryString(),
             'filters' => $filters,
             'seesAll' => $seesAll,
-            'partners' => Country::whereIn('id', $visible()->select('partner_id')->distinct())->orderBy('name')->pluck('name', 'id'),
+            'partners' => Country::whereIn('id', $visible()->select('partner_id')->distinct())->get()->sortBy('label')->pluck('label', 'id'),
             'years' => $visible()->distinct()->orderByDesc('year')->pluck('year'),
             'sources' => Source::orderBy('name')->get()->pluck('label', 'id'),
         ]);
@@ -38,7 +38,7 @@ class TradeController extends Controller
     public function create(): View
     {
         return view('trades.create', [
-            'countries' => Country::orderBy('name')->pluck('name', 'id'),
+            'countries' => Country::all()->sortBy('label')->pluck('label', 'id'),
             'sources' => Source::orderBy('id')->pluck('name', 'id'),
             'products' => Product::orderBy('hs_code')->get(['hs_code', 'name']),
             'flows' => TradeFlow::cases(),

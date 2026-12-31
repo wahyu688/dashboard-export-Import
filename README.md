@@ -72,7 +72,7 @@ Verifikator membuka antrean di `/verifikasi`, dari usulan yang paling lama. Seti
 
 ## Dashboard
 
-Halaman awal untuk semua peran. Isinya ekspor, impor, dan neraca; tren per tahun; lima mitra dan lima produk terbesar; perbandingan antar sumber; dan jumlah data per status verifikasi. Bisa disaring menurut tahun, produk, dan sumber. Nama produk dan negara yang sering muncul ditulis dalam bahasa Indonesia, diambil dari `lang/id/products.php` dan `lang/id/countries.php`.
+Halaman awal untuk semua peran. Isinya ekspor, impor, dan neraca; tren per tahun; lima mitra dan lima produk terbesar; perbandingan antar sumber; dan jumlah data per status verifikasi. Bisa disaring menurut tahun, produk, dan sumber. Nama produk dan negara yang sering muncul ditulis dalam bahasa Indonesia di semua halaman, diambil dari `lang/id/products.php` dan `lang/id/countries.php`.
 
 - Semua angka dihitung dari nilai yang sudah terbit, langsung dari database setiap kali halaman dibuka. Tidak ada cache, jadi data yang baru disetujui langsung terhitung. Dengan 333 ribu data dari semua negara, halamannya terbuka dalam sekitar 2 detik di laptop pengembangan.
 - Ekspor atau impor yang tidak punya data ditulis "Tidak ada data", bukan nol, dan neracanya tidak dihitung.

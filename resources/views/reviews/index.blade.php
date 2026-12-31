@@ -63,14 +63,14 @@
                 <tbody>
                     @foreach ($versions as $version)
                         @php($record = $version->record)
-                        @php($label = "{$record->product->hs_code} {$record->partner->name} {$record->year}")
+                        @php($label = "{$record->product->hs_code} {$record->partner->label} {$record->year}")
                         <tr>
                             <td><input type="checkbox" form="keputusan" name="ids[]" value="{{ $version->id }}" class="size-5" aria-label="Pilih {{ $label }}" @checked(in_array((string) $version->id, (array) old('ids', []), true))></td>
                             <td class="min-w-44">
                                 <span class="font-medium tabular-nums">{{ $record->product->hs_code }}</span>
-                                <span class="line-clamp-1 text-muted">{{ $record->product->name }}</span>
+                                <span class="line-clamp-1 text-muted" title="{{ $record->product->name }}">{{ $record->product->label }}</span>
                             </td>
-                            <td>{{ $record->partner->name }}<span class="block whitespace-nowrap text-muted">{{ $record->flow->label() }} {{ $record->year }}</span></td>
+                            <td>{{ $record->partner->label }}<span class="block whitespace-nowrap text-muted">{{ $record->flow->label() }} {{ $record->year }}</span></td>
                             <td class="min-w-32">{{ $record->source->label }}</td>
                             <td class="num">{{ $version->base ? Usd::format($version->base->value_usd) : 'Data baru' }}</td>
                             <td class="num font-medium">

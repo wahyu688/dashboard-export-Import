@@ -23,6 +23,14 @@ final class LocalName
         return $code === false ? null : (string) $code;
     }
 
+    /** @return list<string> Kode HS yang nama Indonesianya memuat kata ini, mis. "sawit". */
+    public static function hsCodesContaining(string $term): array
+    {
+        $found = array_filter(self::products(), fn (string $name) => mb_stripos($name, $term) !== false);
+
+        return array_map(strval(...), array_keys($found));
+    }
+
     /** Dibaca sekali per halaman: dashboard memakainya untuk seluruh daftar produk. */
     private static function products(): array
     {

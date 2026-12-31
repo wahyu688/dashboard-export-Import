@@ -71,7 +71,7 @@
                         <td><x-badge :tone="$tones[$row->result->value]">{{ $row->result->label() }}</x-badge></td>
                         {{-- Baris tidak valid menampilkan isi aslinya, supaya mudah dicari di file. --}}
                         <td class="tabular-nums">{{ $row->product?->hs_code ?? $row->raw['hs_code'] ?? '-' }}</td>
-                        <td>{{ $row->partner?->name ?? $row->raw['partner'] ?? '-' }}</td>
+                        <td>{{ $row->partner?->label ?? $row->raw['partner'] ?? '-' }}</td>
                         <td class="tabular-nums">{{ $row->year ?? $row->raw['year'] ?? '-' }}</td>
                         <td>{{ $row->flow?->label() ?? $row->raw['flow'] ?? '-' }}</td>
                         <td>{{ $row->source?->name ?? $row->raw['source'] ?? '-' }}</td>

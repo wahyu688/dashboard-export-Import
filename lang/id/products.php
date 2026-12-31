@@ -1,11 +1,12 @@
 <?php
 
 /*
- * Nama pendek untuk produk yang sering muncul di dashboard (sekitar 75% nilai perdagangan).
+ * Nama pendek untuk produk yang sering muncul (sekitar 75% nilai perdagangan).
  * Produk lain memakai nama resmi HS dari tabel products.
  */
 return [
     '0102' => 'Sapi dan kerbau hidup',
+    '0103' => 'Babi hidup',
     '0202' => 'Daging sapi beku',
     '0303' => 'Ikan beku',
     '0304' => 'Filet ikan',
@@ -45,8 +46,11 @@ return [
     '2710' => 'BBM dan minyak olahan lain',
     '2711' => 'Gas bumi dan LPG',
     '2713' => 'Kokas dan aspal minyak bumi',
+    '2809' => 'Asam fosfat',
     '2814' => 'Amonia',
     '2818' => 'Alumina',
+    '2841' => 'Garam oksometalat',
+    '2843' => 'Senyawa logam mulia',
     '2901' => 'Hidrokarbon asiklik',
     '2902' => 'Hidrokarbon siklik',
     '2905' => 'Metanol dan alkohol asiklik lain',
@@ -58,6 +62,7 @@ return [
     '3302' => 'Bahan pewangi',
     '3401' => 'Sabun',
     '3808' => 'Pestisida',
+    '3818' => 'Bahan semikonduktor (wafer)',
     '3823' => 'Asam lemak industri',
     '3824' => 'Produk kimia olahan lain',
     '3901' => 'Polietilena',
@@ -91,6 +96,7 @@ return [
     '7108' => 'Emas',
     '7112' => 'Sisa logam mulia',
     '7113' => 'Perhiasan',
+    '7201' => 'Besi kasar (pig iron)',
     '7202' => 'Feroalloy (paduan besi)',
     '7207' => 'Baja setengah jadi',
     '7208' => 'Baja lembaran canai panas',
@@ -103,6 +109,7 @@ return [
     '7403' => 'Tembaga murni',
     '7408' => 'Kawat tembaga',
     '7501' => 'Nikel matte dan sejenisnya',
+    '7502' => 'Nikel mentah',
     '7601' => 'Aluminium',
     '8001' => 'Timah',
     '8408' => 'Mesin diesel',
@@ -127,6 +134,7 @@ return [
     '8507' => 'Aki dan baterai isi ulang',
     '8516' => 'Pemanas listrik rumah tangga',
     '8517' => 'Telepon dan perangkat komunikasi',
+    '8526' => 'Radar dan navigasi radio',
     '8528' => 'Monitor dan televisi',
     '8529' => 'Suku cadang layar dan perangkat siaran',
     '8532' => 'Kapasitor',
@@ -136,6 +144,9 @@ return [
     '8542' => 'Sirkuit terpadu (chip)',
     '8543' => 'Mesin listrik lain',
     '8544' => 'Kabel',
+    '8602' => 'Lokomotif diesel dan sejenisnya',
+    '8603' => 'Kereta rel berpenggerak sendiri',
+    '8605' => 'Gerbong kereta penumpang',
     '8703' => 'Mobil penumpang',
     '8704' => 'Truk dan kendaraan barang',
     '8708' => 'Suku cadang mobil',
@@ -143,6 +154,9 @@ return [
     '8714' => 'Suku cadang motor dan sepeda',
     '8802' => 'Pesawat terbang',
     '8901' => 'Kapal penumpang dan barang',
+    '8906' => 'Kapal perang dan kapal khusus lain',
+    '8908' => 'Kapal untuk dibongkar',
+    '9014' => 'Kompas dan alat navigasi',
     '9018' => 'Alat kesehatan',
     '9401' => 'Kursi',
     '9403' => 'Mebel',
