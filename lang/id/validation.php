@@ -13,6 +13,7 @@ return [
         'string' => ':Attribute paling panjang :max karakter.',
         'file' => ':Attribute paling besar :max KB.',
     ],
+    'min' => ['string' => ':Attribute paling pendek :min karakter.'],
     'exists' => ':Attribute tidak ditemukan.',
     'enum' => ':Attribute tidak valid.',
     'file' => ':Attribute harus berupa file.',

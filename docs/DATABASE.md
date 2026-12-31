@@ -19,6 +19,7 @@ erDiagram
     import_batches |o--o{ trade_record_versions : "asal data"
     trade_record_versions |o--o{ import_rows : "hasil baris"
     users ||--o{ activity_logs : ""
+    users ||--o{ ai_questions : "bertanya"
 
     countries { bigint id PK
         char iso3 UK "boleh kosong"
@@ -71,6 +72,13 @@ erDiagram
     users { bigint id PK
         string email UK
         enum role "operator, verifikator, viewer" }
+    ai_questions { bigint id PK
+        bigint user_id FK
+        string question
+        string model
+        json form "isian mentah AI"
+        json query "pilihan yang lolos pemeriksaan"
+        string reason "alasan bila ditolak" }
     activity_logs { bigint id PK
         bigint user_id FK
         string action

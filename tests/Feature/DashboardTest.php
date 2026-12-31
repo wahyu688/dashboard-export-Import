@@ -172,6 +172,18 @@ class DashboardTest extends TestCase
         $page->assertSee('+2,4%')->assertDontSee('perlu dicek');
     }
 
+    public function test_sample_data_is_labelled_and_real_data_is_not(): void
+    {
+        $notice = 'Sumber ini berisi data contoh dari soal';
+        $this->dashboard()->assertSee($notice)->assertSee('Trade Map (data contoh)')->assertSee('UN Comtrade (data contoh)');
+
+        // Dataset asli tidak diberi tanda, tetapi panel perbandingannya masih memakai angka contoh.
+        $this->submit('CHN', '1511', 2024, 'export', '2131241000', 'TRADEMAP_DS');
+        $this->dashboard()->assertDontSee($notice)->assertDontSee('Trade Map (dataset 2021-2024) (data contoh)')
+            ->assertSee('Angka dari soal, bukan nilai perdagangan sebenarnya.');
+        $this->get('/data')->assertSee('Trade Map (data contoh)');
+    }
+
     public function test_largest_difference_is_shown_first_with_a_warning(): void
     {
         $this->submit('JPN', '2701', 2024, 'export', '900000', 'UNCOMTRADE');

@@ -25,7 +25,7 @@ class DashboardController extends Controller
         return view('dashboard', [
             'choices' => $choices,
             'source' => $source,
-            'sources' => Source::orderBy('id')->pluck('name', 'code'),
+            'sources' => Source::orderBy('id')->get()->pluck('label', 'code'),
             'product' => $product,
             'products' => Product::orderBy('hs_code')->pluck('name', 'hs_code'),
             'flow' => $flow,

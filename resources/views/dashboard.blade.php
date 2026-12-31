@@ -51,6 +51,10 @@
         </div>
     </div>
 
+    @if ($source->isSample())
+        <p role="status" class="mb-6 rounded-lg bg-wait-soft px-4 py-3 font-medium text-wait">Sumber ini berisi data contoh dari soal, bukan nilai perdagangan sebenarnya.</p>
+    @endif
+
     @if (! $now || (! $now->export && ! $now->import))
         <div class="panel mb-6 px-6 py-12 text-center">
             <p class="font-medium">Belum ada data terbit untuk pilihan ini.</p>
@@ -201,6 +205,9 @@
                 @if (! $comparison)
                     <p class="mt-1 text-muted">Belum ada {{ $product ? 'nilai produk ini' : 'data' }} yang dicatat oleh dua sumber.</p>
                 @else
+                    @if ($comparison->data_group === App\Models\Source::SAMPLE_GROUP)
+                        <p class="mt-1 text-sm text-muted"><x-badge tone="wait">Data contoh</x-badge> Angka dari soal, bukan nilai perdagangan sebenarnya.</p>
+                    @endif
                     @php($describe = fn ($item) => "{$item->flow->label()} HS {$item->hs_code} ".($item->flow->value === 'export' ? 'ke' : 'dari')." {$item->partner}, {$item->year}")
                     @if ($comparisons->count() > 1)
                         <form method="GET" action="#sumber" class="mt-3 flex gap-2.5">
@@ -240,6 +247,12 @@
                         <p class="mt-3 rounded-md bg-wait-soft px-3 py-2 text-sm font-semibold text-wait">Selisihnya lebih dari {{ config('trade.compare_warn_percent') }}%, perlu dicek.</p>
                     @endif
                 @endif
+            </section>
+
+            <section aria-labelledby="tanya" class="panel p-6">
+                <h2 id="tanya" class="panel-title">Tanya data ini</h2>
+                <p class="mt-1 mb-3 text-sm text-muted">Jawaban dihitung dari data yang sudah disetujui.</p>
+                <x-ask-form :source="$source" />
             </section>
 
             <section aria-labelledby="status" class="panel p-6">

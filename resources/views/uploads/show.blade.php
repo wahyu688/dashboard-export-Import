@@ -56,7 +56,7 @@
                     <th scope="col">Baris</th>
                     <th scope="col">Hasil</th>
                     <th scope="col">Produk</th>
-                    <th scope="col">Partner</th>
+                    <th scope="col">Mitra</th>
                     <th scope="col">Tahun</th>
                     <th scope="col">Jenis</th>
                     <th scope="col">Sumber</th>

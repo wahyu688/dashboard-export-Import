@@ -14,14 +14,14 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Semua angka dashboard. Dihitung langsung dari nilai yang terbit setiap kali halaman dibuka,
+ * Semua angka dashboard, sebagian dipakai juga oleh Tanya data. Dihitung langsung dari nilai yang terbit setiap kali halaman dibuka,
  * tanpa cache, jadi data yang baru disetujui langsung ikut terhitung.
  */
 class DashboardQuery
 {
     private const TOP = 5;
 
-    private const MAX_COMPARISONS = 100;
+    public const MAX_COMPARISONS = 100;
 
     /** Dataset dipakai lebih dulu karena paling lengkap; tanpa itu, sumber bawaan. */
     public function defaultSource(): Source
@@ -95,7 +95,7 @@ class DashboardQuery
      *
      * @return Collection<int, object>
      */
-    public function comparisons(?Product $product): Collection
+    public function comparisons(?Product $product, ?int $partnerId = null, ?int $year = null, ?TradeFlow $flow = null): Collection
     {
         $comparable = Source::pluck('data_group', 'id')->groupBy(fn (string $group) => $group, true)
             ->filter(fn (Collection $sources) => $sources->count() > 1)->flatMap(fn (Collection $sources) => $sources->keys());
@@ -106,6 +106,9 @@ class DashboardQuery
             ->join('products as p', 'p.id', '=', 'r.product_id')
             ->whereIn('r.source_id', $comparable)
             ->when($product, fn (Builder $query) => $query->where('r.product_id', $product->id))
+            ->when($partnerId, fn (Builder $query) => $query->where('r.partner_id', $partnerId))
+            ->when($year, fn (Builder $query) => $query->where('r.year', $year))
+            ->when($flow, fn (Builder $query) => $query->where('r.flow', $flow->value))
             ->groupBy('s.data_group', 'r.partner_id', 'r.product_id', 'r.year', 'r.flow', 'c.name', 'p.hs_code', 'p.name')
             ->havingRaw('COUNT(*) > 1')
             ->orderByRaw('(MAX(v.value_usd) - MIN(v.value_usd)) / NULLIF(MIN(v.value_usd), 0) DESC')->orderByRaw('MIN(r.id)')
@@ -156,7 +159,8 @@ class DashboardQuery
             ->when($source, fn (Builder $query) => $query->where('r.source_id', $source->id));
     }
 
-    private function withValues(?Source $source = null): Builder
+    /** Data terbit beserta nilai versi yang berlaku. Dasar semua angka di dashboard dan di Tanya data. */
+    public function withValues(?Source $source = null): Builder
     {
         return $this->published($source)->join('trade_record_versions as v', 'v.id', '=', 'r.published_version_id');
     }

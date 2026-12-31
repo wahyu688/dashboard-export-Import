@@ -52,7 +52,7 @@
                     <tr>
                         <th scope="col"><input type="checkbox" data-select-all class="size-5" aria-label="Pilih semua di halaman ini"></th>
                         <th scope="col">Produk</th>
-                        <th scope="col">Partner</th>
+                        <th scope="col">Mitra</th>
                         <th scope="col">Sumber</th>
                         <th scope="col" class="num">Berlaku</th>
                         <th scope="col" class="num">Usulan</th>
@@ -71,7 +71,7 @@
                                 <span class="line-clamp-1 text-muted">{{ $record->product->name }}</span>
                             </td>
                             <td>{{ $record->partner->name }}<span class="block whitespace-nowrap text-muted">{{ $record->flow->label() }} {{ $record->year }}</span></td>
-                            <td class="min-w-32">{{ $record->source->name }}</td>
+                            <td class="min-w-32">{{ $record->source->label }}</td>
                             <td class="num">{{ $version->base ? Usd::format($version->base->value_usd) : 'Data baru' }}</td>
                             <td class="num font-medium">
                                 {{ Usd::format($version->value_usd) }}

@@ -19,7 +19,7 @@ BHR,Bahrain,
 BGD,Bangladesh,
 BRB,Barbados,
 BLR,Belarus,
-BEL,Belgium,
+BEL,Belgium,Belgia
 BLZ,Belize,
 BEN,Benin,
 BMU,Bermuda,
@@ -29,22 +29,22 @@ BES,"Bonaire, Sint Eustatius and Saba",Bonaire
 BIH,Bosnia and Herzegovina,
 BWA,Botswana,Bostwana
 BVT,Bouvet Island,
-BRA,Brazil,
+BRA,Brazil,Brasil
 IOT,British Indian Ocean Territory,
 BRN,Brunei Darussalam,Brunei
 BGR,Bulgaria,
 BFA,Burkina Faso,
 BDI,Burundi,
 CPV,Cabo Verde,
-KHM,Cambodia,
+KHM,Cambodia,Kamboja
 CMR,Cameroon,
-CAN,Canada,
+CAN,Canada,Kanada
 ,Caribbean Nes,
 CYM,Cayman Islands,
 CAF,Central African Republic,
 TCD,Chad,
 CHL,Chile,
-CHN,China,
+CHN,China,Cina|Tiongkok
 COL,Colombia,
 COM,Comoros,
 COD,"Congo, Democratic Republic of the",
@@ -61,7 +61,7 @@ DJI,Djibouti,
 DMA,Dominica,
 DOM,Dominican Republic,
 ECU,Ecuador,
-EGY,Egypt,
+EGY,Egypt,Mesir
 SLV,El Salvador,
 GNQ,Equatorial Guinea,
 ERI,Eritrea,
@@ -69,14 +69,14 @@ EST,Estonia,
 SWZ,Eswatini,
 ETH,Ethiopia,
 FJI,Fiji,
-FIN,Finland,
-FRA,France,
+FIN,Finland,Finlandia
+FRA,France,Prancis|Perancis
 GAB,Gabon,
 GMB,Gambia,
 GEO,Georgia,
-DEU,Germany,
+DEU,Germany,Jerman
 GHA,Ghana,
-GRC,Greece,
+GRC,Greece,Yunani
 GRL,Greenland,
 GRD,Grenada,
 GUM,Guam,
@@ -91,18 +91,18 @@ HUN,Hungary,
 ISL,Iceland,
 IND,India,
 IRN,"Iran, Islamic Republic of",Iran
-IRQ,Iraq,
+IRQ,Iraq,Irak
 IRL,Ireland,
 ISR,Israel,
-ITA,Italy,
+ITA,Italy,Italia
 JAM,Jamaica,
-JPN,Japan,
+JPN,Japan,Jepang
 JOR,Jordan,
 KAZ,Kazakhstan,
 KEN,Kenya,
 KIR,Kiribati,
-PRK,"Korea, Democratic People's Republic of",
-KOR,"Korea, Republic of",South Korea
+PRK,"Korea, Democratic People's Republic of",Korea Utara|North Korea
+KOR,"Korea, Republic of",South Korea|Korea Selatan
 KWT,Kuwait,
 KGZ,Kyrgyzstan,
 LVA,Latvia,
@@ -121,24 +121,24 @@ MDV,Maldives,
 MLI,Mali,
 MRT,Mauritania,
 MUS,Mauritius,
-MEX,Mexico,
+MEX,Mexico,Meksiko
 MDA,"Moldova, Republic of",Moldova
 MNG,Mongolia,
 MNE,Montenegro,
 MSR,Montserrat,
-MAR,Morocco,
+MAR,Morocco,Maroko
 MOZ,Mozambique,
 MMR,Myanmar,
 NAM,Namibia,
 NPL,Nepal,
-NLD,Netherlands,
+NLD,Netherlands,Belanda
 NCL,New Caledonia,
-NZL,New Zealand,
+NZL,New Zealand,Selandia Baru
 NIC,Nicaragua,
 NER,Niger,
 NGA,Nigeria,
 NIU,Niue,
-NOR,Norway,
+NOR,Norway,Norwegia
 OMN,Oman,
 PAK,Pakistan,
 PSE,"Palestine, State of",Palestine
@@ -146,51 +146,51 @@ PAN,Panama,
 PNG,Papua New Guinea,
 PRY,Paraguay,
 PER,Peru,
-PHL,Philippines,
-POL,Poland,
+PHL,Philippines,Filipina
+POL,Poland,Polandia
 PRT,Portugal,
 QAT,Qatar,
 ROU,Romania,
-RUS,Russian Federation,Russia
+RUS,Russian Federation,Russia|Rusia
 RWA,Rwanda,
 KNA,Saint Kitts and Nevis,Saint Kitts
 LCA,Saint Lucia,
 VCT,Saint Vincent and the Grenadines,Saint Vincent
 WSM,Samoa,
-SAU,Saudi Arabia,
+SAU,Saudi Arabia,Arab Saudi
 SEN,Senegal,
 SCG,Serbia and Montenegro,
 SRB,Serbia,
 SLE,Sierra Leone,
-SGP,Singapore,
+SGP,Singapore,Singapura
 SVK,Slovakia,
 SVN,Slovenia,
 SLB,Solomon Islands,Solomond Island
 SOM,Somalia,
-ZAF,South Africa,
+ZAF,South Africa,Afrika Selatan
 SSD,South Sudan,
-ESP,Spain,
+ESP,Spain,Spanyol
 LKA,Sri Lanka,
 SDN,Sudan,
 SUR,Suriname,
-SWE,Sweden,
-CHE,Switzerland,
-TWN,"Taipei, Chinese",Chinese Taipei
+SWE,Sweden,Swedia
+CHE,Switzerland,Swiss
+TWN,"Taipei, Chinese",Chinese Taipei|Taiwan
 TJK,Tajikistan,
 TZA,"Tanzania, United Republic of",Tanzania
 THA,Thailand,
 TLS,Timor-Leste,
 TGO,Togo,
-TTO,Trinidad and Tobago,Trinidad Tobago
+TTO,Trinidad and Tobago,Trinidad Tobago|Trinidad dan Tobago
 TUN,Tunisia,
-TUR,Türkiye,Turkey
+TUR,Türkiye,Turkey|Turki
 TKM,Turkmenistan,
 TUV,Tuvalu,
 UGA,Uganda,
 UKR,Ukraine,
-ARE,United Arab Emirates,
-GBR,United Kingdom,
-USA,United States of America,United States
+ARE,United Arab Emirates,Uni Emirat Arab
+GBR,United Kingdom,Inggris|Britania Raya
+USA,United States of America,United States|Amerika Serikat|Amerika|USA
 URY,Uruguay,
 UZB,Uzbekistan,
 VUT,Vanuatu,"Vanuatu, Bolivarian Republic of"

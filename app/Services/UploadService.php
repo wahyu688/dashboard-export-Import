@@ -173,7 +173,7 @@ class UploadService
             'row_no' => $row['row_no'],
             'raw' => json_encode(array_diff_key($row, ['row_no' => 0]), JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
             'reporter_id' => $find('Reporter', $row['reporter'], $country),
-            'partner_id' => $find('Partner', $row['partner'], $country),
+            'partner_id' => $find('Mitra', $row['partner'], $country),
             'product_id' => $find('Kode HS', $row['hs_code'], fn ($text) => $products[$this->hsCode($text)] ?? null),
             'year' => $find('Tahun', $row['year'], fn ($text) => preg_match('/^\d{4}$/', $text) && $text >= 1990 && $text <= now()->year ? (int) $text : null),
             'flow' => $find('Jenis', $row['flow'], fn ($text) => match (strtolower($text)) {

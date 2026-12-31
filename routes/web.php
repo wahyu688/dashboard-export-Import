@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AskController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ReviewController;
@@ -16,6 +17,10 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::get('/', DashboardController::class)->name('home');
+
+    Route::get('/tanya', [AskController::class, 'create'])->name('ask.create');
+    Route::post('/tanya', [AskController::class, 'store'])->middleware('throttle:ask')->name('ask.store');
+    Route::get('/tanya/{question}', [AskController::class, 'show'])->name('ask.show');
 
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 

@@ -139,6 +139,9 @@ class TradePagesTest extends TestCase
 
         $values = $this->get('/data?sort=nilai_desc')->viewData('records')->map(fn ($record) => $record->publishedVersion->value_usd)->all();
         $this->assertSame(['870000.00', '850000.00', '750000.00', '700000.00', '650000.00', '150000.00'], $values);
+
+        $codes = $this->get('/data?sort=hs')->viewData('records')->map(fn ($record) => $record->product->hs_code)->all();
+        $this->assertSame(['1511', '1511', '1511', '2701', '2701', '2701'], $codes);
     }
 
     public function test_usd_parsing_and_formatting(): void

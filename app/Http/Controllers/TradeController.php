@@ -31,7 +31,7 @@ class TradeController extends Controller
             'seesAll' => $seesAll,
             'partners' => Country::whereIn('id', $visible()->select('partner_id')->distinct())->orderBy('name')->pluck('name', 'id'),
             'years' => $visible()->distinct()->orderByDesc('year')->pluck('year'),
-            'sources' => Source::orderBy('name')->pluck('name', 'id'),
+            'sources' => Source::orderBy('name')->get()->pluck('label', 'id'),
         ]);
     }
 

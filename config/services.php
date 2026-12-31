@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    // Tanya data. Tanpa key, halamannya tetap terbuka tetapi pertanyaan tidak bisa dikirim.
+    'gemini' => [
+        'key' => env('GEMINI_API_KEY'),
+        'model' => env('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
+        'url' => 'https://generativelanguage.googleapis.com/v1beta',
+    ],
+
 ];

@@ -2,10 +2,10 @@
 <dl {{ $attributes->class('grid gap-x-8 gap-y-4 sm:grid-cols-3') }}>
     @foreach ([
         'Reporter' => $record->reporter->name,
-        'Partner' => $record->partner->name,
+        'Mitra' => $record->partner->name,
         'Jenis' => $record->flow->label(),
         'Tahun' => $record->year,
-        'Sumber' => $record->source->name,
+        'Sumber' => $record->source->label,
         'Produk' => $record->product->hs_code.' '.$record->product->name,
     ] as $label => $text)
         <div>

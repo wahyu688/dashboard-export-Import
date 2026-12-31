@@ -27,6 +27,10 @@ class AppServiceProvider extends ServiceProvider
     {
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(60)->by($request->ip()));
 
+        // Melindungi jatah pemakaian layanan AI, bukan server ini.
+        RateLimiter::for('ask', fn (Request $request) => Limit::perMinute(10)->by($request->user()->id)
+            ->response(fn () => to_route('ask.create')->withInput()->withErrors(['question' => 'Terlalu banyak pertanyaan dalam satu menit. Coba lagi sebentar lagi.'])));
+
         // Dipakai di route (backend) dan di Blade lewat @can (frontend), jadi aturannya satu tempat.
         Gate::define('submit-trades', fn (User $user) => $user->hasRole(UserRole::Operator));
         Gate::define('review-trades', fn (User $user) => $user->hasRole(UserRole::Verifikator));

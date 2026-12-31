@@ -16,7 +16,7 @@
         <x-field name="q" label="Produk" class="lg:col-span-2">
             <input id="q" name="q" type="search" class="input" value="{{ $filters['q'] ?? '' }}" placeholder="Kode HS atau nama, misalnya 1511 atau palm oil">
         </x-field>
-        <x-field name="partner" label="Partner">
+        <x-field name="partner" label="Mitra">
             <x-select name="partner" :options="$partners" :selected="$filters['partner'] ?? null" placeholder="Semua negara" />
         </x-field>
         <x-field name="source" label="Sumber">
@@ -58,7 +58,7 @@
                 <thead>
                     <tr>
                         <th scope="col">Produk</th>
-                        <th scope="col">Partner</th>
+                        <th scope="col">Mitra</th>
                         <th scope="col">Tahun</th>
                         <th scope="col">Jenis</th>
                         <th scope="col">Sumber</th>
@@ -79,7 +79,7 @@
                             <td>{{ $record->partner->name }}</td>
                             <td class="tabular-nums">{{ $record->year }}</td>
                             <td>{{ $record->flow->label() }}</td>
-                            <td class="min-w-28">{{ $record->source->name }}</td>
+                            <td class="min-w-28">{{ $record->source->label }}</td>
                             <td class="num font-medium">
                                 {{ App\Support\Usd::format($record->publishedVersion?->value_usd) }}
                                 @if ($seesAll && $record->latestVersion && $record->latestVersion->id !== $record->published_version_id && $record->latestVersion->status->value === 'pending')

@@ -39,7 +39,8 @@ class TradeListQuery
         return match ($filters['sort'] ?? 'terbaru') {
             'tahun_desc' => $query->orderByDesc('year')->orderBy('trade_records.id'),
             'tahun_asc' => $query->orderBy('year')->orderBy('trade_records.id'),
-            'hs' => $query->join('products', 'products.id', '=', 'trade_records.product_id')
+            // leftJoin supaya trade_records dibaca lebih dulu. Dengan join biasa, MariaDB mulai dari products dan jauh lebih lambat.
+            'hs' => $query->leftJoin('products', 'products.id', '=', 'trade_records.product_id')
                 ->select('trade_records.*')->orderBy('products.hs_code')->orderBy('trade_records.id'),
             'nilai_desc', 'nilai_asc' => $query->leftJoin('trade_record_versions as pv', 'pv.id', '=', 'trade_records.published_version_id')
                 ->select('trade_records.*')->orderBy('pv.value_usd', $filters['sort'] === 'nilai_desc' ? 'desc' : 'asc')->orderBy('trade_records.id'),

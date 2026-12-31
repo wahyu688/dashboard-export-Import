@@ -81,7 +81,7 @@ class UploadTest extends TestCase
         $this->assertSame($versions, TradeRecordVersion::count());
 
         $message = ImportRow::latest('id')->value('message');
-        foreach (['Partner tidak dikenal: Atlantis', 'Tahun tidak dikenal: 1800', 'Nilai kosong'] as $part) {
+        foreach (['Mitra tidak dikenal: Atlantis', 'Tahun tidak dikenal: 1800', 'Nilai kosong'] as $part) {
             $this->assertStringContainsString($part, $message);
         }
         $this->get('/upload/'.ImportBatch::max('id'))->assertSee('2 dari 7 data')->assertSee('Atlantis');

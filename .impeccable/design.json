@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-31T11:39:34.635Z",
+  "title": "Design System: Sistem Data Perdagangan",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#121826",
+        "tonalRamp": [
+          "#090b10",
+          "#202635",
+          "#3b4252",
+          "#5b6375",
+          "#7b8395",
+          "#9fa8bb",
+          "#c4cbd8",
+          "#ebeef7"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Abu Keterangan",
+        "canonical": "#586174",
+        "tonalRamp": [
+          "#090b11",
+          "#1f2637",
+          "#3a4254",
+          "#5a6376",
+          "#7a8397",
+          "#9ea8bd",
+          "#c3cbda",
+          "#eaeff8"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Garis",
+        "canonical": "#e3e6eb",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#24272a",
+          "#404246",
+          "#616368",
+          "#818388",
+          "#a5a8ac",
+          "#c8cbce",
+          "#edeef0"
+        ]
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "Abu Kendali",
+        "canonical": "#8a94a3",
+        "tonalRamp": [
+          "#090b0f",
+          "#1f2733",
+          "#3a4350",
+          "#5b6472",
+          "#7a8493",
+          "#9ea8b8",
+          "#c4cbd6",
+          "#eaeff5"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Latar",
+        "canonical": "#f5f6f8",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#262628",
+          "#424244",
+          "#626365",
+          "#828385",
+          "#a7a8a9",
+          "#cacacc",
+          "#eeeeef"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Kertas",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#262628",
+          "#424244",
+          "#626365",
+          "#828385",
+          "#a7a8a9",
+          "#cacacc",
+          "#eeeeef"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Biru Kerja",
+        "canonical": "#1d5fd1",
+        "tonalRamp": [
+          "#00072a",
+          "#001f62",
+          "#003898",
+          "#185acc",
+          "#3b7df2",
+          "#76a7fd",
+          "#aeccfe",
+          "#e6efff"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Biru Tekan",
+        "canonical": "#174ba6",
+        "tonalRamp": [
+          "#00072a",
+          "#001f62",
+          "#003898",
+          "#185acc",
+          "#3b7df2",
+          "#76a7fd",
+          "#aeccfe",
+          "#e6efff"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Biru Kertas",
+        "canonical": "#eaf1fd",
+        "tonalRamp": [
+          "#00072a",
+          "#001f62",
+          "#003898",
+          "#185acc",
+          "#3b7df2",
+          "#76a7fd",
+          "#aeccfe",
+          "#e6efff"
+        ]
+      },
+      "export": {
+        "role": "primary",
+        "displayName": "Biru Kerja (ekspor)",
+        "canonical": "#1d5fd1",
+        "tonalRamp": [
+          "#00072a",
+          "#001f62",
+          "#003898",
+          "#185acc",
+          "#3b7df2",
+          "#76a7fd",
+          "#aeccfe",
+          "#e6efff"
+        ]
+      },
+      "import": {
+        "role": "secondary",
+        "displayName": "Oranye Impor",
+        "canonical": "#d9660f",
+        "tonalRamp": [
+          "#1e0200",
+          "#431800",
+          "#6c2e00",
+          "#9c4707",
+          "#cc5f0b",
+          "#f98339",
+          "#feb893",
+          "#ffeadf"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Hijau Terbit",
+        "canonical": "#17633f",
+        "tonalRamp": [
+          "#001005",
+          "#00301a",
+          "#00502f",
+          "#2b734e",
+          "#4e946d",
+          "#73ba91",
+          "#a7d8ba",
+          "#dbf7e5"
+        ]
+      },
+      "ok-soft": {
+        "role": "tertiary",
+        "displayName": "Hijau Terbit lembut",
+        "canonical": "#e3f2ea",
+        "tonalRamp": [
+          "#001005",
+          "#00301a",
+          "#00502f",
+          "#2b734e",
+          "#4e946d",
+          "#73ba91",
+          "#a7d8ba",
+          "#dbf7e5"
+        ]
+      },
+      "wait": {
+        "role": "tertiary",
+        "displayName": "Kuning Tunggu",
+        "canonical": "#7a4b00",
+        "tonalRamp": [
+          "#160700",
+          "#392000",
+          "#5f3900",
+          "#875716",
+          "#aa783b",
+          "#d09c60",
+          "#e9c39a",
+          "#ffebd6"
+        ]
+      },
+      "wait-soft": {
+        "role": "tertiary",
+        "displayName": "Kuning Tunggu lembut",
+        "canonical": "#fdf0d5",
+        "tonalRamp": [
+          "#160700",
+          "#392000",
+          "#5f3900",
+          "#875716",
+          "#aa783b",
+          "#d09c60",
+          "#e9c39a",
+          "#ffebd6"
+        ]
+      },
+      "bad": {
+        "role": "tertiary",
+        "displayName": "Merah Tolak",
+        "canonical": "#a3211f",
+        "tonalRamp": [
+          "#200000",
+          "#500003",
+          "#81020a",
+          "#ae2d29",
+          "#d45249",
+          "#ff796c",
+          "#ffb5ac",
+          "#ffe9e5"
+        ]
+      },
+      "bad-soft": {
+        "role": "tertiary",
+        "displayName": "Merah Tolak lembut",
+        "canonical": "#fbe8e7",
+        "tonalRamp": [
+          "#200000",
+          "#500003",
+          "#81020a",
+          "#ae2d29",
+          "#d45249",
+          "#ff796c",
+          "#ffb5ac",
+          "#ffe9e5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Nilai neraca di dashboard."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Judul halaman."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Judul panel dan bagian."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Teks, isian, tombol, dan tabel dashboard."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Satuan, keterangan, kepala tabel, dan tabel data."
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Tombol utama",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Tindakan utama di satu kelompok, misalnya mengajukan atau menyetujui.",
+      "html": "<button class=\"ds-btn-primary\">Ajukan untuk verifikasi</button>",
+      "css": ".ds-btn-primary { font-family: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.5; box-sizing: border-box; display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 8px 16px; border: 1px solid; border-radius: 8px; font-weight: 500; cursor: pointer; background: #1d5fd1; border-color: #1d5fd1; color: #fff; } .ds-btn-primary:hover, .ds-btn-primary:active { background: #174ba6; border-color: #174ba6; } .ds-btn-primary:disabled { opacity: .6; cursor: wait; } .ds-btn-primary:focus-visible { outline: 2px solid #1d5fd1; outline-offset: 2px; }"
+    },
+    {
+      "name": "Tombol biasa",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Tindakan pendamping, termasuk Batal dan Tolak.",
+      "html": "<button class=\"ds-btn\">Batal</button>",
+      "css": ".ds-btn { font-family: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.5; box-sizing: border-box; display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 8px 16px; border: 1px solid; border-radius: 8px; font-weight: 500; cursor: pointer; background: #fff; border-color: #8a94a3; color: #121826; } .ds-btn:hover, .ds-btn:active { border-color: #1d5fd1; color: #1d5fd1; } .ds-btn:disabled { opacity: .6; cursor: wait; } .ds-btn:focus-visible { outline: 2px solid #1d5fd1; outline-offset: 2px; }"
+    },
+    {
+      "name": "Isian dengan label",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Label di atas, petunjuk di bawah.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-value\">Nilai (USD)</label><input class=\"ds-input\" id=\"ds-value\" value=\"850000\" aria-describedby=\"ds-hint\"><p class=\"ds-hint\" id=\"ds-hint\">Contoh: 850000 atau 850.000,50</p></div>",
+      "css": ".ds-field { font-family: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.5; box-sizing: border-box; color: #121826; } .ds-field-label { display: block; margin-bottom: 6px; font-weight: 500; } .ds-input { font-family: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.5; box-sizing: border-box; display: block; width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid #8a94a3; border-radius: 8px; background: #fff; color: #121826; } .ds-input[aria-invalid='true'] { border-color: #a3211f; } .ds-hint { margin: 6px 0 0; font-size: 14px; line-height: 20px; color: #586174; } .ds-input:focus-visible { outline: 2px solid #1d5fd1; outline-offset: 2px; }"
+    },
+    {
+      "name": "Menu",
+      "kind": "nav",
+      "refersTo": "nav-link-active",
+      "description": "Menu layar lebar, dengan satu halaman aktif.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Contoh menu\"><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M3 3h5.5v5.5H3zM11.5 3H17v5.5h-5.5zM3 11.5h5.5V17H3zM11.5 11.5H17V17h-5.5z\"/></svg>Dashboard</a><a class=\"ds-nav-link\" href=\"#\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M3 5h14M3 10h14M3 15h14\"/></svg>Data</a></nav>",
+      "css": ".ds-nav { font-family: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.5; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; width: 200px; background: #fff; } .ds-nav-link { display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 44px; padding: 8px 12px; border-radius: 8px; font-weight: 500; color: #121826; text-decoration: none; } .ds-nav-link svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .ds-nav-link:hover, .ds-nav-link:active { background: #f5f6f8; } .ds-nav-link[aria-current] { background: #eaf1fd; color: #1d5fd1; } .ds-nav-link:focus-visible { outline: 2px solid #1d5fd1; outline-offset: 2px; }"
+    },
+    {
+      "name": "Label status: Disetujui",
+      "kind": "chip",
+      "refersTo": "badge-ok",
+      "description": "Label status dengan nada ok.",
+      "html": "<span class=\"ds-badge-ok\">Disetujui</span>",
+      "css": ".ds-badge-ok { font-family: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.5; box-sizing: border-box; display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; background: #e3f2ea; color: #17633f; }"
+    },
+    {
+      "name": "Label status: Menunggu",
+      "kind": "chip",
+      "refersTo": "badge-wait",
+      "description": "Label status dengan nada wait.",
+      "html": "<span class=\"ds-badge-wait\">Menunggu</span>",
+      "css": ".ds-badge-wait { font-family: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.5; box-sizing: border-box; display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; background: #fdf0d5; color: #7a4b00; }"
+    },
+    {
+      "name": "Label status: Ditolak",
+      "kind": "chip",
+      "refersTo": "badge-bad",
+      "description": "Label status dengan nada bad.",
+      "html": "<span class=\"ds-badge-bad\">Ditolak</span>",
+      "css": ".ds-badge-bad { font-family: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.5; box-sizing: border-box; display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; background: #fbe8e7; color: #a3211f; }"
+    },
+    {
+      "name": "Pilihan sebaris",
+      "kind": "chip",
+      "refersTo": "segment-active",
+      "description": "Memilih satu dari beberapa tahun atau jenis.",
+      "html": "<nav class=\"ds-seg\" aria-label=\"Contoh tahun\"><a class=\"ds-seg-item\" href=\"#\">2023</a><a class=\"ds-seg-item\" href=\"#\" aria-current=\"true\">2024</a></nav>",
+      "css": ".ds-seg { font-family: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.5; box-sizing: border-box; display: inline-flex; padding: 2px; border: 1px solid #8a94a3; border-radius: 8px; background: #fff; } .ds-seg-item { display: flex; min-height: 36px; align-items: center; padding: 0 14px; border-radius: 6px; color: #121826; text-decoration: none; font-variant-numeric: tabular-nums; } .ds-seg-item:hover, .ds-seg-item:active { background: #f5f6f8; } .ds-seg-item[aria-current] { background: #121826; color: #fff; font-weight: 600; } .ds-seg-item:focus-visible { outline: 2px solid #1d5fd1; outline-offset: 2px; }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Wadah satu kelompok informasi.",
+      "html": "<section class=\"ds-panel\"><h2 class=\"ds-panel-title\">Lima mitra terbesar</h2><p class=\"ds-panel-note\">Miliar US$, 2024. Urut dari ekspor ditambah impor.</p></section>",
+      "css": ".ds-panel { font-family: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.5; box-sizing: border-box; padding: 24px; border: 1px solid #e3e6eb; border-radius: 12px; background: #fff; color: #121826; } .ds-panel-title { margin: 0; font-size: 18px; line-height: 28px; font-weight: 600; } .ds-panel-note { margin: 0; font-size: 14px; line-height: 20px; color: #586174; }"
+    },
+    {
+      "name": "Baris Neraca",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Ekspor dikurangi impor sama dengan neraca. Angka di sini hanya contoh.",
+      "html": "<section class=\"ds-bal\"><div class=\"ds-bal-cell\"><span class=\"ds-bal-key\"><i class=\"ds-bal-ex\"></i>Ekspor</span><span><b class=\"ds-bal-num\">US$235,3</b> miliar</span></div><span class=\"ds-bal-op\" aria-hidden=\"true\">−</span><div class=\"ds-bal-cell\"><span class=\"ds-bal-key\"><i class=\"ds-bal-im\"></i>Impor</span><span><b class=\"ds-bal-num\">US$209,5</b> miliar</span></div><span class=\"ds-bal-op\" aria-hidden=\"true\">=</span><div class=\"ds-bal-cell ds-bal-sum\"><strong class=\"ds-bal-side\">Surplus</strong><span><b class=\"ds-bal-num ds-bal-big\">US$25,8</b> miliar</span></div></section>",
+      "css": ".ds-bal { font-family: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.5; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto 1fr auto 1.1fr; overflow: hidden; border: 1px solid #e3e6eb; border-radius: 12px; background: #fff; color: #586174; white-space: nowrap; } .ds-bal-cell { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 32px 24px; } .ds-bal-key { display: inline-flex; align-items: center; gap: 8px; } .ds-bal-ex, .ds-bal-im { width: 10px; height: 10px; border-radius: 3px; background: #1d5fd1; } .ds-bal-im { background: #d9660f; } .ds-bal-num { font-size: 36px; line-height: 40px; font-weight: 700; letter-spacing: -.025em; color: #121826; } .ds-bal-big { font-size: 44px; line-height: 52px; } .ds-bal-side { font-weight: 600; color: #121826; } .ds-bal-op { align-self: center; font-size: 30px; } .ds-bal-sum { background: #eaf1fd; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Lembar Neraca",
+    "overview": "Tampilan ini dibaca seperti lembar laporan: ekspor dikurangi impor sama dengan neraca. Angka adalah tulisan terbesar dan paling tebal di halaman. Latar abu muda, panel putih, dan garis tipis hanya bertugas memisahkan satu kelompok angka dari yang lain.\n\nWarna dipakai untuk memberi arti. Biru dan oranye membedakan ekspor dan impor, dan tiga warna lembut menandai status. Selain itu, halaman tetap netral. Tidak ada bayangan, gradasi, atau animasi yang bersaing dengan angkanya.\n\nTanya data memakai panel, tabel, dan huruf yang sama dengan halaman lain. Jawabannya tampil sebagai hasil hitungan dari data, bukan sebagai obrolan.",
+    "keyCharacteristics": [
+      "Angka besar dan tebal, keterangannya kecil dan abu.",
+      "Panel putih bergaris tipis di atas latar abu muda, tanpa bayangan.",
+      "Satu keluarga huruf untuk semuanya, termasuk angka.",
+      "Biru untuk ekspor dan tindakan, oranye hanya untuk impor.",
+      "Satu tema terang."
+    ],
+    "rules": [
+      {
+        "name": "Aturan Oranye Data",
+        "body": "Oranye hanya berarti impor. Oranye tidak pernah menjadi tombol, tautan, peringatan, atau hiasan.",
+        "section": "colors"
+      },
+      {
+        "name": "Aturan Biru Dua Tugas",
+        "body": "Biru boleh berarti tindakan dan ekspor. Di grafik, setiap seri biru harus didampingi tulisan \"Ekspor\" supaya tidak terbaca sebagai tautan.",
+        "section": "colors"
+      },
+      {
+        "name": "Aturan Warna Berteman Kata",
+        "body": "Warna tidak pernah menjadi satu-satunya penanda. Status selalu tertulis di dalam labelnya, dan seri grafik selalu punya keterangan.",
+        "section": "colors"
+      },
+      {
+        "name": "Aturan Angka Sejajar",
+        "body": "Angka di tabel rata kanan, tidak terpotong baris, dan memakai angka selebar sama (`tabular-nums`).",
+        "section": "typography"
+      },
+      {
+        "name": "Aturan Satu Satuan",
+        "body": "Semua angka dalam satu panel memakai satu satuan, yang ditulis di bawah judulnya (\"Miliar US$\"). Nilai lengkapnya muncul saat angka disorot.",
+        "section": "typography"
+      },
+      {
+        "name": "Aturan Datar",
+        "body": "Panel, tombol, dan menu tidak memakai bayangan, baik saat diam maupun saat disorot.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Jadikan angka tulisan terbesar di panelnya, dengan satuan dan keterangan abu yang lebih kecil.",
+      "Pakai warna dari `resources/css/app.css` dan komponen di `resources/views/components` sebelum membuat yang baru.",
+      "Tulis satuan, tahun, dan cara mengurutkan di bawah judul panel.",
+      "Pisahkan isi panel dengan garis 1px `line` dan jarak.",
+      "Jaga kontras teks paling kecil 4,5:1. Oranye Impor hanya 3,6:1 di atas putih, jadi angkanya tetap ditulis dengan Tinta."
+    ],
+    "donts": [
+      "Jangan beri hiasan pada angka: gradasi, bayangan, ikon besar, atau animasi.",
+      "Jangan buat Tanya data terlihat seperti aplikasi AI: tidak ada ungu, kilau, atau gelembung chat.",
+      "Jangan pakai oranye selain untuk impor.",
+      "Jangan pakai teks lebih kecil dari 14px.",
+      "Jangan tampilkan status hanya dengan warna atau titik tanpa tulisan."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "82029d9651f110e8319e7f35d220a7dabb6dc0a65b3e8d25809d084442a7803f"
+  }
+}

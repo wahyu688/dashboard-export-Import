@@ -9,6 +9,10 @@ return [
     // Selisih antar sumber di atas batas ini diberi peringatan di dashboard.
     'compare_warn_percent' => 10,
 
+    // Peringkat pertumbuhan mengabaikan nilai awal di bawah batas ini, per kelompok data. Tanpa batas,
+    // produk yang naik dari US$1.000 ke US$100.000 akan selalu berada di urutan pertama.
+    'growth_min_basis' => ['dataset' => 10_000_000],
+
     // Password akun demo dari UserSeeder.
     'seed_password' => env('SEED_USER_PASSWORD', 'password'),
 

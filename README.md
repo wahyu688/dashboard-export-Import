@@ -4,7 +4,7 @@ Prototipe sistem informasi untuk mengelola data perdagangan internasional dari b
 
 Dibuat dengan Laravel 13 dan MariaDB untuk technical test magang Fullstack Developer 2027.
 
-**Status:** sudah ada database, query SQL, login dengan tiga peran, daftar dan riwayat data, input manual, revisi, upload file, verifikasi, REST API, dan dashboard. Fitur AI belum dibuat.
+**Status:** sudah ada database, query SQL, login dengan tiga peran, daftar dan riwayat data, input manual, revisi, upload file, verifikasi, REST API, dashboard, dan Tanya data (fitur AI). Tanya data membutuhkan `GEMINI_API_KEY`, dan pengujiannya dengan Gemini sungguhan belum dijalankan.
 
 ## Menjalankan
 
@@ -35,7 +35,7 @@ Dataset dari Google Drive tidak disertakan di repositori. Ekstrak dulu, lalu:
 
 ```bash
 php artisan trade:import-dataset "path/ke/Dataset"                  # 25 mitra utama, sekitar 148 ribu data
-php artisan trade:import-dataset "path/ke/Dataset" --partners=all   # semua negara
+php artisan trade:import-dataset "path/ke/Dataset" --partners=all   # semua negara, sekitar 333 ribu data
 php artisan trade:import-dataset "path/ke/Dataset" --partners=TTO   # contoh file duplikat (Trinidad)
 ```
 
@@ -74,12 +74,19 @@ Verifikator membuka antrean di `/verifikasi`, dari usulan yang paling lama. Seti
 
 Halaman awal untuk semua peran. Isinya ekspor, impor, dan neraca; tren per tahun; lima mitra dan lima produk terbesar; perbandingan antar sumber; dan jumlah data per status verifikasi. Bisa disaring menurut tahun, produk, dan sumber.
 
-- Semua angka dihitung dari nilai yang sudah terbit, langsung dari database setiap kali halaman dibuka. Tidak ada cache, jadi data yang baru disetujui langsung terhitung. Dengan 148 ribu data, perhitungannya sekitar 1 detik di laptop pengembangan.
+- Semua angka dihitung dari nilai yang sudah terbit, langsung dari database setiap kali halaman dibuka. Tidak ada cache, jadi data yang baru disetujui langsung terhitung. Dengan 333 ribu data dari semua negara, halamannya terbuka dalam sekitar 1,8 detik di laptop pengembangan.
 - Ekspor atau impor yang tidak punya data ditulis "Tidak ada data", bukan nol, dan neracanya tidak dihitung.
 - Sumber hanya dibandingkan dengan sumber dalam kelompok data yang sama (`sources.data_group`). Contoh data dari soal tidak dibandingkan dengan dataset asli karena angkanya memang bukan data yang sama.
+- Sumber yang berisi angka dari soal ditandai "data contoh" di pilihan sumber, di atas ringkasan, dan di panel perbandingan. Di file upload, nama sumbernya tetap `Trade Map` dan `UN Comtrade`.
 - Selisih antar sumber di atas 10% diberi peringatan. Batasnya di `config/trade.php`.
 
 Perhitungannya ada di `app/Services/DashboardQuery.php`.
+
+## Tanya data
+
+Halaman **Tanya data** menjawab pertanyaan seperti "Berapa nilai ekspor Indonesia ke Jepang pada 2024?". Gemini hanya membaca maksud pertanyaan; angkanya dihitung aplikasi dari data terbit, dan pertanyaan tanpa data pendukung ditolak dengan alasannya.
+
+Untuk mengaktifkan, isi `GEMINI_API_KEY` di `.env`. Tanpa key, bagian lain aplikasi tetap berjalan. Cara kerja dan cara memverifikasi jawabannya ada di [docs/TANYA-DATA.md](docs/TANYA-DATA.md).
 
 ## REST API
 
@@ -113,4 +120,5 @@ php artisan test
 
 - [REST API](docs/API.md): parameter, contoh permintaan dan jawaban, kode kesalahan
 - [Rancangan database](docs/DATABASE.md): ERD, alasan desain, aturan integritas, catatan dataset
+- [Tanya data](docs/TANYA-DATA.md): cara kerja, verifikasi jawaban, batasan
 - [Catatan penggunaan AI](docs/CATATAN-AI.md)
