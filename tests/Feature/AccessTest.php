@@ -106,6 +106,35 @@ class AccessTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_demo_login_works_only_when_enabled(): void
+    {
+        $this->get('/login')->assertDontSee('akun demo');
+        $this->post('/login/demo', ['role' => 'verifikator'])->assertNotFound();
+        $this->assertGuest();
+
+        config(['trade.demo_login' => true]);
+        $this->get('/login')->assertSee('akun demo');
+        $this->post('/login/demo', ['role' => 'admin'])->assertSessionHasErrors('role');
+        $this->assertGuest();
+        foreach (UserRole::cases() as $role) {
+            $this->post('/login/demo', ['role' => $role->value])->assertRedirect('/');
+            $this->assertSame($role, auth()->user()->role);
+            $this->post('/logout');
+        }
+    }
+
+    public function test_demo_login_never_opens_a_real_account(): void
+    {
+        config(['trade.demo_login' => true]);
+        User::query()->update(['is_active' => false]);
+        User::factory()->role(UserRole::Verifikator)->create(['email' => 'pegawai@instansi.go.id']);
+
+        $this->get('/login')->assertDontSee('akun demo');
+        $this->post('/login/demo', ['role' => 'verifikator'])->assertNotFound();
+        $this->post('/login/demo', ['role' => 'viewer'])->assertNotFound();
+        $this->assertGuest();
+    }
+
     public function test_repeated_failed_logins_are_throttled(): void
     {
         $user = User::factory()->create(['password' => 'rahasia-uji']);

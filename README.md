@@ -27,7 +27,7 @@ php artisan serve
 
 Buka http://localhost:8000.
 
-`migrate --seed` membuat tabel, data referensi, empat akun demo, dan delapan baris contoh dari soal. Email akun ada di `database/seeders/UserSeeder.php`, password-nya diatur lewat `SEED_USER_PASSWORD` di `.env`.
+`migrate --seed` membuat tabel, data referensi, empat akun demo, dan delapan baris contoh dari soal. Di mode lokal (`APP_ENV=local`), halaman login punya tombol untuk masuk langsung sebagai Operator, Verifikator, atau Viewer; di server online tombol ini mati, jadi pastikan `APP_ENV=production` di sana. Untuk masuk dengan cara biasa, email akun ada di `database/seeders/UserSeeder.php`, password-nya diatur lewat `SEED_USER_PASSWORD` di `.env`.
 
 ### Memuat dataset (opsional)
 

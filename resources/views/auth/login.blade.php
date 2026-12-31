@@ -22,6 +22,19 @@
             </x-field>
             <button class="btn btn-primary w-full" data-busy="Memeriksa...">Masuk</button>
         </form>
+
+        @if ($demoRoles)
+            <form method="POST" action="{{ route('login.demo') }}" class="mt-6">
+                @csrf
+                <h2 class="mb-2 font-medium">Masuk sebagai akun demo</h2>
+                <div class="grid grid-cols-3 gap-2">
+                    @foreach ($demoRoles as $role)
+                        <button name="role" value="{{ $role->value }}" class="btn px-2">{{ $role->label() }}</button>
+                    @endforeach
+                </div>
+                <p class="mt-2 text-sm text-muted">Tanpa password. Hanya muncul di komputer lokal.</p>
+            </form>
+        @endif
     </main>
 </body>
 </html>
