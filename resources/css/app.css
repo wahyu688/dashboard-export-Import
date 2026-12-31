@@ -1,16 +1,20 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/public-sans';
+@import '@fontsource-variable/figtree';
 
 @theme {
-    --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
 
-    --color-ink: #16202e;
-    --color-muted: #55606f;
-    --color-line: #d9dee5;
-    --color-page: #f5f7f9;
-    --color-navy: #1f3a68;
-    --color-navy-dark: #162b4e;
-    --color-navy-soft: #e8eef7;
+    --color-ink: #121826;
+    --color-muted: #586174;
+    --color-line: #e3e6eb;
+    --color-control: #8a94a3;
+    --color-page: #f5f6f8;
+    --color-accent: #1d5fd1;
+    --color-accent-dark: #174ba6;
+    --color-accent-soft: #eaf1fd;
+    /* Warna data: hanya untuk ekspor dan impor, di grafik dan keterangannya. */
+    --color-export: #1d5fd1;
+    --color-import: #d9660f;
     --color-ok: #17633f;
     --color-ok-soft: #e3f2ea;
     --color-wait: #7a4b00;
@@ -25,7 +29,7 @@
     }
 
     :focus-visible {
-        @apply outline-2 outline-offset-2 outline-navy;
+        @apply outline-2 outline-offset-2 outline-accent;
     }
 
     ::placeholder {
@@ -35,15 +39,15 @@
 
 @layer components {
     .btn {
-        @apply inline-flex min-h-10 cursor-pointer items-center justify-center rounded-md border border-line bg-white px-4 py-2 font-medium text-ink hover:border-navy hover:text-navy disabled:cursor-wait disabled:opacity-60;
+        @apply inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg border border-control bg-white px-4 py-2 font-medium text-ink hover:border-accent hover:text-accent disabled:cursor-wait disabled:opacity-60;
     }
 
     .btn-primary {
-        @apply border-navy bg-navy text-white hover:border-navy-dark hover:bg-navy-dark hover:text-white;
+        @apply border-accent bg-accent text-white hover:border-accent-dark hover:bg-accent-dark hover:text-white;
     }
 
     .input {
-        @apply block min-h-10 w-full rounded-md border border-[#8a94a3] bg-white px-3 py-2 text-ink;
+        @apply block min-h-10 w-full rounded-lg border border-control bg-white px-3 py-2 text-ink;
     }
 
     .input[aria-invalid='true'] {
@@ -52,7 +56,7 @@
 
     .panel {
         /* relative: teks sr-only di dalam tabel ikut tergulung, tidak melebarkan halaman. */
-        @apply relative rounded-lg border border-line bg-white;
+        @apply relative rounded-xl border border-line bg-white;
     }
 
     .table {
@@ -71,11 +75,40 @@
         @apply border-b-0;
     }
 
+    /* Tabel ringkas di dalam panel dashboard. */
+    .dash-table {
+        @apply w-full table-fixed border-collapse text-left tabular-nums;
+    }
+
+    .dash-table thead th {
+        @apply border-b border-line pb-2 text-sm font-normal text-muted;
+    }
+
+    .dash-table tbody :is(th, td) {
+        @apply border-b border-line py-2.5 font-semibold;
+    }
+
+    .dash-table tbody td {
+        @apply font-normal;
+    }
+
+    .dash-table tbody tr:last-child :is(th, td) {
+        @apply border-b-0;
+    }
+
+    .page-title {
+        @apply text-[1.75rem] leading-tight font-bold tracking-tight;
+    }
+
+    .panel-title {
+        @apply text-lg font-semibold;
+    }
+
     .num {
         @apply text-right whitespace-nowrap tabular-nums;
     }
 
     .link {
-        @apply font-medium text-navy underline underline-offset-2 hover:text-navy-dark;
+        @apply font-medium text-accent underline underline-offset-2 hover:text-accent-dark;
     }
 }

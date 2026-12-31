@@ -6,7 +6,7 @@
 <x-layout title="Hasil pemeriksaan file">
     <p class="mb-4"><a class="link" href="{{ route('uploads.create') }}">Kembali ke upload</a></p>
 
-    <h1 class="text-2xl font-semibold break-all">{{ $batch->filename }}</h1>
+    <h1 class="page-title break-all">{{ $batch->filename }}</h1>
     <p class="mt-1 mb-6 text-muted">
         @if ($batch->isPreview())
             Belum ada yang dikirim. Periksa hasilnya dulu.
@@ -40,10 +40,10 @@
     @endif
 
     <nav aria-label="Saring hasil" class="mb-4 flex flex-wrap gap-2">
-        <a href="{{ route('uploads.show', $batch) }}" @class(['btn', 'border-navy bg-navy-soft text-navy' => ! $filter]) @if (! $filter) aria-current="true" @endif>Semua {{ $number($batch->total_rows) }}</a>
+        <a href="{{ route('uploads.show', $batch) }}" @class(['btn', 'border-accent bg-accent-soft text-accent' => ! $filter]) @if (! $filter) aria-current="true" @endif>Semua {{ $number($batch->total_rows) }}</a>
         @foreach (SubmissionResult::cases() as $result)
             @if ($batch["{$result->value}_rows"])
-                <a href="{{ route('uploads.show', ['batch' => $batch, 'hasil' => $result->value]) }}" @class(['btn', 'border-navy bg-navy-soft text-navy' => $filter === $result])
+                <a href="{{ route('uploads.show', ['batch' => $batch, 'hasil' => $result->value]) }}" @class(['btn', 'border-accent bg-accent-soft text-accent' => $filter === $result])
                     @if ($filter === $result) aria-current="true" @endif>{{ $result->label() }} {{ $number($batch["{$result->value}_rows"]) }}</a>
             @endif
         @endforeach

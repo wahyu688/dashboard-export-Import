@@ -3,6 +3,6 @@
     'ok' => 'bg-ok-soft text-ok',
     'wait' => 'bg-wait-soft text-wait',
     'bad' => 'bg-bad-soft text-bad',
-    'info' => 'bg-navy-soft text-navy',
+    'info' => 'bg-accent-soft text-accent',
     default => 'bg-page text-muted',
 }]) }}>{{ $slot }}</span>

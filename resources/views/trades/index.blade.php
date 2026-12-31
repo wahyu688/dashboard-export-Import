@@ -1,7 +1,7 @@
 <x-layout title="Data perdagangan">
     <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-semibold">Data perdagangan</h1>
+            <h1 class="page-title">Data perdagangan</h1>
             <p class="mt-1 text-muted">{{ $seesAll ? 'Semua data, termasuk yang belum terbit.' : 'Data yang sudah disetujui dan dipublikasikan.' }}</p>
         </div>
         @can('submit-trades')

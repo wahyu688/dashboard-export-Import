@@ -1,8 +1,8 @@
 <x-layout title="Tambah data">
-    <h1 class="mb-6 text-2xl font-semibold">Tambah data</h1>
+    <h1 class="mb-6 page-title">Tambah data</h1>
 
     @if ($existing = session('existing'))
-        <div role="alert" class="mb-6 max-w-3xl rounded-md bg-wait-soft px-4 py-3 text-wait">
+        <div role="alert" class="mb-6 max-w-3xl rounded-lg bg-wait-soft px-4 py-3 text-wait">
             <p class="font-semibold">
                 @switch ($existing['result'])
                     @case('duplicate') Data ini sudah ada, jadi tidak disimpan lagi. @break

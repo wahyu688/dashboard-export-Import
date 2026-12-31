@@ -1,11 +1,11 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\RevisionController;
 use App\Http\Controllers\TradeController;
 use App\Http\Controllers\UploadController;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -14,8 +14,7 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    // Halaman awal mengikuti pekerjaan tiap peran.
-    Route::get('/', fn () => redirect()->route(Gate::allows('review-trades') ? 'reviews.index' : 'trades.index'))->name('home');
+    Route::get('/', DashboardController::class)->name('home');
 
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 

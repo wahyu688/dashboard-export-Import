@@ -1,5 +1,5 @@
 <x-layout title="Upload">
-    <h1 class="mb-6 text-2xl font-semibold">Upload data</h1>
+    <h1 class="mb-6 page-title">Upload data</h1>
 
     <div class="grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div>
@@ -7,7 +7,7 @@
                 @csrf
                 <x-field name="file" label="File data" hint="CSV, XLS, atau XLSX. Paling besar 5 MB dan {{ number_format(App\Services\UploadParser::MAX_ROWS, 0, ',', '.') }} data.">
                     <input id="file" name="file" type="file" accept=".csv,.xls,.xlsx" required aria-describedby="file-hint{{ $errors->has('file') ? ' file-error' : '' }}"
-                        class="block w-full cursor-pointer rounded-md border border-[#8a94a3] bg-white text-sm file:mr-4 file:min-h-10 file:cursor-pointer file:border-0 file:bg-navy-soft file:px-4 file:font-medium file:text-navy">
+                        class="block w-full cursor-pointer rounded-lg border border-control bg-white text-sm file:mr-4 file:min-h-10 file:cursor-pointer file:border-0 file:bg-accent-soft file:px-4 file:font-medium file:text-accent">
                 </x-field>
                 <button class="btn btn-primary" data-busy="Memeriksa file...">Periksa file</button>
                 <p class="text-sm text-muted">File diperiksa dulu dan hasilnya ditampilkan. Data baru dikirim setelah Anda menyetujuinya.</p>
@@ -41,7 +41,7 @@
                 <tbody>
                     @foreach ($batches as $batch)
                         <tr>
-                            <td><a class="link break-all" href="{{ route('uploads.show', $batch) }}">{{ $batch->filename }}</a></td>
+                            <td class="min-w-48"><a class="link break-all" href="{{ route('uploads.show', $batch) }}">{{ $batch->filename }}</a></td>
                             <td><x-time :at="$batch->committed_at ?? $batch->created_at" /></td>
                             <td><x-badge :tone="$batch->isPreview() ? 'wait' : 'ok'">{{ $batch->isPreview() ? 'Belum dikirim' : 'Terkirim' }}</x-badge></td>
                             <td class="num">{{ number_format($batch->new_rows, 0, ',', '.') }}</td>

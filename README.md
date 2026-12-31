@@ -4,7 +4,7 @@ Prototipe sistem informasi untuk mengelola data perdagangan internasional dari b
 
 Dibuat dengan Laravel 13 dan MariaDB untuk technical test magang Fullstack Developer 2027.
 
-**Status:** sudah ada database, query SQL, login dengan tiga peran, daftar dan riwayat data, input manual, revisi, upload file, verifikasi, dan REST API. Dashboard dan fitur AI belum dibuat.
+**Status:** sudah ada database, query SQL, login dengan tiga peran, daftar dan riwayat data, input manual, revisi, upload file, verifikasi, REST API, dan dashboard. Fitur AI belum dibuat.
 
 ## Menjalankan
 
@@ -69,6 +69,17 @@ Verifikator membuka antrean di `/verifikasi`, dari usulan yang paling lama. Seti
 - Keputusan bisa diberikan sekaligus untuk baris yang dicentang, paling banyak 100, yaitu yang tampil di satu halaman.
 - Setiap baris diputuskan sendiri. Baris yang sudah lebih dulu diperiksa verifikator lain dilewati dan dilaporkan, tanpa membatalkan yang lain.
 - Pengaju tidak bisa memeriksa datanya sendiri, termasuk bila perannya kemudian berubah menjadi verifikator.
+
+## Dashboard
+
+Halaman awal untuk semua peran. Isinya ekspor, impor, dan neraca; tren per tahun; lima mitra dan lima produk terbesar; perbandingan antar sumber; dan jumlah data per status verifikasi. Bisa disaring menurut tahun, produk, dan sumber.
+
+- Semua angka dihitung dari nilai yang sudah terbit, langsung dari database setiap kali halaman dibuka. Tidak ada cache, jadi data yang baru disetujui langsung terhitung. Dengan 148 ribu data, perhitungannya sekitar 1 detik di laptop pengembangan.
+- Ekspor atau impor yang tidak punya data ditulis "Tidak ada data", bukan nol, dan neracanya tidak dihitung.
+- Sumber hanya dibandingkan dengan sumber dalam kelompok data yang sama (`sources.data_group`). Contoh data dari soal tidak dibandingkan dengan dataset asli karena angkanya memang bukan data yang sama.
+- Selisih antar sumber di atas 10% diberi peringatan. Batasnya di `config/trade.php`.
+
+Perhitungannya ada di `app/Services/DashboardQuery.php`.
 
 ## REST API
 

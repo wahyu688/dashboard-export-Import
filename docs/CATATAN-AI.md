@@ -8,6 +8,7 @@
 | Claude Code (Claude Opus 5.6) | Halaman web | Login, pembatasan tiga peran, daftar dan riwayat data, input, revisi, upload | Tes otomatis untuk akses tiap peran, input, dan upload; dicoba di browser sebagai operator dan viewer |
 | Claude Code (Claude Opus 5.6) | Verifikasi | Antrean, halaman pemeriksaan, setujui dan tolak (satuan dan massal) | Tes otomatis, termasuk dua verifikator yang memutuskan data sama; dicoba di browser dengan 1.217 usulan |
 | Claude Code (Claude Opus 5.6) | REST API | Endpoint daftar dan detail, filter, pagination, `docs/API.md` | Tes otomatis; hasil ekspor bab HS 15 ke China 2024 dicocokkan dengan file Excel sumber |
+| Claude Code (Claude Opus 5.6) | Dashboard dan tampilan | Desain di FigCraft, perhitungan dan halaman dashboard, gaya baru untuk semua halaman | Tes otomatis; total per tahun, mitra, dan produk dicocokkan dengan query SQL terpisah; dicoba di browser untuk tiga peran |
 | Claude Code (Claude Opus 5.6) | Dokumentasi | `README.md` dan `docs/` | - |
 
 ## Pemeriksaan dan perubahan oleh peserta

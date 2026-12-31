@@ -1,6 +1,6 @@
 @use('App\Support\Usd')
 <x-layout title="Verifikasi">
-    <h1 class="text-2xl font-semibold">Verifikasi</h1>
+    <h1 class="page-title">Verifikasi</h1>
     <p class="mt-1 mb-6 text-muted">Usulan yang menunggu keputusan, dari yang paling lama.</p>
 
     <form method="GET" class="panel mb-6 grid items-end gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4">

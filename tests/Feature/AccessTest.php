@@ -99,7 +99,7 @@ class AccessTest extends TestCase
         $this->assertGuest();
 
         $this->post('/login', ['email' => $user->email, 'password' => 'rahasia-uji'])->assertRedirect('/');
-        $this->get('/')->assertRedirect('/data');
+        $this->get('/')->assertOk()->assertSee('Dashboard');
         $this->assertAuthenticatedAs($user);
 
         $this->post('/logout')->assertRedirect('/login');

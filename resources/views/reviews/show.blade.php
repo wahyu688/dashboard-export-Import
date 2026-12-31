@@ -1,7 +1,7 @@
 @use('App\Support\Usd')
 <x-layout title="Periksa usulan">
     <p class="mb-4"><a class="link" href="{{ route('reviews.index', $filters) }}">Kembali ke antrean</a></p>
-    <h1 class="mb-6 text-2xl font-semibold">{{ $version->base ? 'Periksa revisi' : 'Periksa data baru' }}</h1>
+    <h1 class="mb-6 page-title">{{ $version->base ? 'Periksa revisi' : 'Periksa data baru' }}</h1>
 
     <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div class="space-y-6">

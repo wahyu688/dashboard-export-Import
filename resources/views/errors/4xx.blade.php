@@ -16,9 +16,9 @@
 <body class="grid min-h-dvh place-items-center px-4">
     <main class="max-w-md">
         <p class="text-muted">Kode {{ $exception->getStatusCode() }}</p>
-        <h1 class="mt-1 text-2xl font-semibold">{{ $heading }}</h1>
+        <h1 class="mt-1 page-title">{{ $heading }}</h1>
         <p class="mt-2 mb-6">{{ $text }}</p>
-        <a class="btn btn-primary" href="{{ url('/') }}">Ke daftar data</a>
+        <a class="btn btn-primary" href="{{ url('/') }}">Ke halaman awal</a>
     </main>
 </body>
 </html>

@@ -6,6 +6,9 @@ return [
     // Waktu disimpan dalam UTC dan ditampilkan dalam zona ini.
     'display_timezone' => 'Asia/Jakarta',
 
+    // Selisih antar sumber di atas batas ini diberi peringatan di dashboard.
+    'compare_warn_percent' => 10,
+
     // Password akun demo dari UserSeeder.
     'seed_password' => env('SEED_USER_PASSWORD', 'password'),
 

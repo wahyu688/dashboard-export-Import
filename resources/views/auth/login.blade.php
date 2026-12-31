@@ -8,7 +8,7 @@
 </head>
 <body class="grid min-h-dvh place-items-center px-4 py-10">
     <main class="w-full max-w-sm">
-        <h1 class="text-2xl font-semibold text-navy">{{ config('app.name') }}</h1>
+        <h1 class="page-title">{{ config('app.name') }}</h1>
         <p class="mt-1 mb-6 text-muted">Masuk dengan akun yang diberikan pengelola.</p>
 
         <form method="POST" action="{{ route('login') }}" class="panel space-y-5 p-6">

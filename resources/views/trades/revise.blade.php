@@ -1,5 +1,5 @@
 <x-layout title="Ajukan perubahan">
-    <h1 class="mb-6 text-2xl font-semibold">{{ $record->publishedVersion ? 'Ajukan revisi' : 'Perbaiki dan ajukan kembali' }}</h1>
+    <h1 class="mb-6 page-title">{{ $record->publishedVersion ? 'Ajukan revisi' : 'Perbaiki dan ajukan kembali' }}</h1>
 
     <div class="max-w-3xl">
         <section aria-label="Data yang diubah" class="panel mb-6 p-6">

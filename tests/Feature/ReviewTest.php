@@ -55,15 +55,15 @@ class ReviewTest extends TestCase
         return DB::table('published_trades')->count();
     }
 
-    public function test_verifikator_lands_on_the_queue_after_login(): void
+    public function test_verifikator_reaches_the_queue_from_the_dashboard(): void
     {
         $this->post('/logout');
         $this->get('/')->assertRedirect('/login');
         $user = User::factory()->role(UserRole::Verifikator)->create(['password' => 'rahasia-uji']);
 
         $this->post('/login', ['email' => $user->email, 'password' => 'rahasia-uji'])->assertRedirect('/');
-        $this->get('/')->assertRedirect('/verifikasi');
-        $this->get('/verifikasi')->assertSee('Verifikasi (1)')->assertSee('US$850.000')->assertSee('US$880.000')->assertSee('+3,5%');
+        $this->get('/')->assertOk()->assertSee('Periksa 1 usulan');
+        $this->get('/verifikasi')->assertSee('1<span class="sr-only"> menunggu</span>', false)->assertSee('US$850.000')->assertSee('US$880.000')->assertSee('+3,5%');
     }
 
     public function test_detail_shows_old_value_and_comparisons(): void

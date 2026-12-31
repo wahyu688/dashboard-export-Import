@@ -17,6 +17,6 @@
         "@laravel/multiplex": "^0.4.1"
     },
     "dependencies": {
-        "@fontsource-variable/public-sans": "^6.0.2"
+        "@fontsource-variable/figtree": "^6.0.1"
     }
 }
